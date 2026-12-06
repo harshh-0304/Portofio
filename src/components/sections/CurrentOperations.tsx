@@ -38,7 +38,6 @@ export default function CurrentOperations() {
   return (
     <section className="py-24 px-4">
       <div className="max-w-6xl mx-auto">
-        {/* Section header */}
         <motion.div
           className="mb-12"
           initial={{ opacity: 0, y: 20 }}
@@ -61,7 +60,6 @@ export default function CurrentOperations() {
           </p>
         </motion.div>
 
-        {/* Status cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {cards.map((card, i) => {
             const Icon = card.icon;
@@ -84,7 +82,6 @@ export default function CurrentOperations() {
                   borderColor: `${card.color}40`,
                 }}
               >
-                {/* Animated border top */}
                 <motion.div
                   className="absolute top-0 left-0 right-0 h-0.5"
                   style={{ background: card.color }}
@@ -100,27 +97,26 @@ export default function CurrentOperations() {
                 />
 
                 <div className="p-6">
-                  {/* Header */}
-                  <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center justify-between mb-5">
                     <div
                       className="w-10 h-10 rounded-lg flex items-center justify-center"
                       style={{
-                        background: `${card.color}15`,
+                        background: `${card.color}12`,
                         border: `1px solid ${card.color}25`,
                       }}
                     >
-                      <Icon size={20} style={{ color: card.color }} />
+                      <Icon size={18} style={{ color: card.color }} />
                     </div>
                     <div className="flex items-center gap-1.5">
                       <motion.div
                         className="w-1.5 h-1.5 rounded-full"
                         style={{ background: card.color }}
-                        animate={{ opacity: [1, 0.3, 1] }}
-                        transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.4 }}
+                        animate={{ opacity: [1, 0.2, 1] }}
+                        transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.3 }}
                       />
                       <span
-                        className="text-xs font-mono tracking-widest"
-                        style={{ color: `${card.color}80` }}
+                        className="text-xs font-mono tracking-wider"
+                        style={{ color: card.color }}
                       >
                         {card.status}
                       </span>
@@ -129,37 +125,32 @@ export default function CurrentOperations() {
 
                   <div
                     className="text-xs font-mono tracking-widest mb-4"
-                    style={{ color: `${card.color}60` }}
+                    style={{ color: `${card.color}65` }}
                   >
                     {card.label}
                   </div>
 
-                  {/* Items */}
-                  <div className="space-y-3">
+                  <div className="space-y-2.5">
                     {card.items.map((item, j) => (
                       <motion.div
-                        key={item}
+                        key={j}
                         initial={{ opacity: 0, x: -10 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
-                        transition={{ delay: i * 0.15 + j * 0.1 + 0.3 }}
-                        className="flex items-center gap-3"
+                        transition={{ delay: 0.3 + j * 0.1 }}
+                        className="flex items-center gap-2.5"
                       >
                         <div
-                          className="w-1 h-6 rounded-full shrink-0"
-                          style={{ background: `${card.color}50` }}
+                          className="w-1.5 h-1.5 rounded-full shrink-0"
+                          style={{ background: `${card.color}80` }}
                         />
-                        <span
-                          className="text-sm font-mono font-medium"
-                          style={{ color: `${card.color}90` }}
-                        >
+                        <span className="text-sm font-mono text-cyan-100/75 leading-snug">
                           {item}
                         </span>
                       </motion.div>
                     ))}
                   </div>
 
-                  {/* Live indicator */}
                   <div className="mt-6 pt-4 border-t flex items-center gap-2" style={{ borderColor: `${card.color}10` }}>
                     <Wifi size={10} style={{ color: `${card.color}40` }} />
                     <span
@@ -175,7 +166,6 @@ export default function CurrentOperations() {
           })}
         </div>
 
-        {/* Activity timeline */}
         <motion.div
           className="mt-8 jarvis-panel rounded-xl p-6"
           initial={{ opacity: 0, y: 20 }}
@@ -188,10 +178,10 @@ export default function CurrentOperations() {
           </div>
           <div className="space-y-3">
             {[
-              { time: "NOW", action: "Working on Betorra gaming platform backend", type: "BUILD" },
-              { time: "TODAY", action: "Reading up on System Design concepts", type: "LEARN" },
-              { time: "THIS WEEK", action: "Refining portfolio and project write-ups", type: "UPDATE" },
-              { time: "ONGOING", action: "Open to Backend / Full-Stack opportunities", type: "SEEK" },
+              { time: "NOW", action: "Engineering FinTech & Enterprise Salesforce AI SaaS backends", type: "BUILD" },
+              { time: "RECENT", action: "Hardening PhishEye, VoiceDesk & Linux Monitoring open-source suites", type: "SHIP" },
+              { time: "FOCUS", action: "Auditing distributed APIs for ISO 27001, SOC 2 & row-level security", type: "SEC" },
+              { time: "ONGOING", action: "Available for Software Engineering roles (Backend, FinTech & AI)", type: "SEEK" },
             ].map((log, i) => (
               <motion.div
                 key={i}

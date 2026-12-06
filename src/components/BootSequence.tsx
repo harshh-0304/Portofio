@@ -19,7 +19,6 @@ export default function BootSequence({ onComplete }: Props) {
   useEffect(() => {
     if (skipped) return;
 
-    // Phase 1: scan photo for 0.7s, then start booting
     const scanTimer = setTimeout(() => {
       setScanComplete(true);
       setPhase("booting");
@@ -42,7 +41,6 @@ export default function BootSequence({ onComplete }: Props) {
       );
     });
 
-    // Complete after last line + 0.3s pause
     timers.push(
       setTimeout(() => {
         setPhase("complete");
@@ -77,7 +75,6 @@ export default function BootSequence({ onComplete }: Props) {
           exit={{ opacity: 0, scale: 1.015 }}
           transition={{ duration: 0.9, ease: "easeInOut" }}
         >
-          {/* CRT scanlines overlay */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
@@ -87,9 +84,7 @@ export default function BootSequence({ onComplete }: Props) {
             }}
           />
 
-          {/* ── MOBILE boot layout ── */}
           <div className="md:hidden relative z-10 w-full flex flex-col items-center px-6">
-            {/* Wordmark */}
             <motion.div
               className="flex items-center gap-2 mb-10"
               initial={{ opacity: 0, y: -10 }}
@@ -109,7 +104,6 @@ export default function BootSequence({ onComplete }: Props) {
               <span className="font-mono text-sm text-cyan-400/50 tracking-[0.3em]">HARSH.OS</span>
             </motion.div>
 
-            {/* Boot lines */}
             <div className="w-full font-mono text-xs space-y-2 mb-8 min-h-[140px]">
               {!scanComplete && (
                 <motion.div
@@ -145,7 +139,6 @@ export default function BootSequence({ onComplete }: Props) {
               )}
             </div>
 
-            {/* Progress bar */}
             <div className="w-full mb-2">
               <div className="flex justify-between text-[10px] font-mono text-cyan-500/35 mb-1.5 tracking-widest">
                 <span>SYSTEM LOAD</span>
@@ -162,7 +155,6 @@ export default function BootSequence({ onComplete }: Props) {
               </div>
             </div>
 
-            {/* Identity confirm */}
             {scanComplete && (
               <motion.div
                 className="text-[10px] font-mono text-green-400/60 tracking-widest mt-3"
@@ -173,7 +165,6 @@ export default function BootSequence({ onComplete }: Props) {
               </motion.div>
             )}
 
-            {/* Skip */}
             <motion.button
               onClick={handleSkip}
               className="mt-8 text-[10px] font-mono text-cyan-500/20 hover:text-cyan-500/50 transition-colors tracking-widest"
@@ -185,11 +176,9 @@ export default function BootSequence({ onComplete }: Props) {
             </motion.button>
           </div>
 
-          {/* ── DESKTOP boot layout ── */}
           <div className="hidden md:block relative z-10 w-full max-w-5xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
 
-            {/* LEFT — Photo scanner */}
             <div className="flex flex-col items-center">
               <motion.div
                 className="relative"
@@ -197,7 +186,6 @@ export default function BootSequence({ onComplete }: Props) {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.6 }}
               >
-                {/* Outer slow ring */}
                 <motion.div
                   className="absolute rounded-full border border-cyan-500/20"
                   style={{ inset: "-36px" }}
@@ -205,7 +193,6 @@ export default function BootSequence({ onComplete }: Props) {
                   transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
                 />
 
-                {/* Dashed fast ring */}
                 <motion.div
                   className="absolute rounded-full"
                   style={{
@@ -216,7 +203,6 @@ export default function BootSequence({ onComplete }: Props) {
                   transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
                 />
 
-                {/* Glow ring */}
                 <motion.div
                   className="absolute rounded-full"
                   style={{
@@ -228,7 +214,6 @@ export default function BootSequence({ onComplete }: Props) {
                   transition={{ duration: 2, repeat: Infinity }}
                 />
 
-                {/* Conic sweep */}
                 <motion.div
                   className="absolute rounded-full overflow-hidden pointer-events-none"
                   style={{ inset: "-8px" }}
@@ -244,7 +229,6 @@ export default function BootSequence({ onComplete }: Props) {
                   />
                 </motion.div>
 
-                {/* Photo container */}
                 <div
                   className="relative w-48 h-48 rounded-full overflow-hidden"
                   style={{
@@ -260,7 +244,6 @@ export default function BootSequence({ onComplete }: Props) {
                     priority
                   />
 
-                  {/* Scanning line over photo */}
                   {!scanComplete && (
                     <motion.div
                       className="absolute left-0 right-0 h-0.5 pointer-events-none"
@@ -274,7 +257,6 @@ export default function BootSequence({ onComplete }: Props) {
                     />
                   )}
 
-                  {/* Cyan overlay tint */}
                   <div
                     className="absolute inset-0"
                     style={{
@@ -286,7 +268,6 @@ export default function BootSequence({ onComplete }: Props) {
                   />
                 </div>
 
-                {/* Corner HUD marks around photo */}
                 {["top-0 left-0", "top-0 right-0", "bottom-0 left-0", "bottom-0 right-0"].map(
                   (pos, i) => (
                     <motion.div
@@ -307,7 +288,6 @@ export default function BootSequence({ onComplete }: Props) {
                 )}
               </motion.div>
 
-              {/* Identity status below photo */}
               <div className="mt-8 space-y-2 text-center font-mono text-xs">
                 <motion.div
                   className="flex items-center justify-center gap-2"
@@ -336,7 +316,7 @@ export default function BootSequence({ onComplete }: Props) {
                       className="space-y-1"
                     >
                       <div className="text-green-400/70 tracking-widest">✓ HARSH JADAV</div>
-                      <div className="text-cyan-500/40 tracking-wider">BACKEND ENGINEER</div>
+                      <div className="text-cyan-500/40 tracking-wider">SOFTWARE ENGINEER</div>
                       <div className="text-cyan-500/30 tracking-wider">AHMEDABAD, INDIA</div>
                     </motion.div>
                   )}
@@ -344,11 +324,8 @@ export default function BootSequence({ onComplete }: Props) {
               </div>
             </div>
 
-            {/* RIGHT — Terminal */}
             <div className="w-full">
-              {/* Terminal window */}
               <div className="rounded-xl overflow-hidden" style={{ border: "1px solid rgba(0,212,255,0.2)" }}>
-                {/* Title bar */}
                 <div
                   className="flex items-center gap-2 px-4 py-3"
                   style={{ borderBottom: "1px solid rgba(0,212,255,0.12)", background: "rgba(0,212,255,0.04)" }}
@@ -363,7 +340,6 @@ export default function BootSequence({ onComplete }: Props) {
                   </span>
                 </div>
 
-                {/* Log output */}
                 <div className="p-5 min-h-[260px] font-mono text-sm space-y-1.5">
                   <AnimatePresence>
                     {!scanComplete && (
@@ -413,7 +389,6 @@ export default function BootSequence({ onComplete }: Props) {
                 </div>
               </div>
 
-              {/* Progress bar */}
               <div className="mt-4">
                 <div className="flex justify-between text-xs font-mono text-cyan-500/40 mb-1.5 tracking-widest">
                   <span>SYSTEM LOAD</span>
@@ -436,7 +411,6 @@ export default function BootSequence({ onComplete }: Props) {
                 </div>
               </div>
 
-              {/* System diagnostics */}
               <motion.div
                 className="mt-4 grid grid-cols-3 gap-2"
                 initial={{ opacity: 0 }}
@@ -462,7 +436,6 @@ export default function BootSequence({ onComplete }: Props) {
                 ))}
               </motion.div>
 
-              {/* Skip */}
               <motion.button
                 onClick={handleSkip}
                 className="mt-5 block w-full text-xs font-mono text-cyan-500/25 hover:text-cyan-500/60 transition-colors tracking-widest text-center"
@@ -476,13 +449,11 @@ export default function BootSequence({ onComplete }: Props) {
           </div>
           </div>
 
-          {/* Corner decorations — desktop only */}
           <div className="hidden md:block absolute top-5 left-5 w-8 h-8 corner-tl pointer-events-none" />
           <div className="hidden md:block absolute top-5 right-5 w-8 h-8 corner-tr pointer-events-none" />
           <div className="hidden md:block absolute bottom-5 left-5 w-8 h-8 corner-bl pointer-events-none" />
           <div className="hidden md:block absolute bottom-5 right-5 w-8 h-8 corner-br pointer-events-none" />
 
-          {/* Bottom info strip — desktop only */}
           <motion.div
             className="hidden md:flex absolute bottom-8 left-0 right-0 justify-center gap-8 text-xs font-mono text-cyan-500/20 tracking-widest"
             initial={{ opacity: 0 }}

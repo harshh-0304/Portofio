@@ -2,32 +2,31 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, X, Globe, ChevronRight } from "lucide-react";
+import { ExternalLink, X, Globe, ChevronRight, GitBranch } from "lucide-react";
 import { projects } from "@/lib/data";
 
 const colorMap: Record<string, { accent: string; bg: string; border: string; glow: string }> = {
-  cyan:   { accent: "#00D4FF", bg: "rgba(0,212,255,0.05)",   border: "rgba(0,212,255,0.2)",   glow: "rgba(0,212,255,0.15)" },
-  emerald:{ accent: "#00FF88", bg: "rgba(0,255,136,0.05)",   border: "rgba(0,255,136,0.2)",   glow: "rgba(0,255,136,0.15)" },
-  violet: { accent: "#7B61FF", bg: "rgba(123,97,255,0.05)",  border: "rgba(123,97,255,0.2)",  glow: "rgba(123,97,255,0.15)" },
-  amber:  { accent: "#FFB800", bg: "rgba(255,184,0,0.05)",   border: "rgba(255,184,0,0.2)",   glow: "rgba(255,184,0,0.15)" },
+  cyan: { accent: "#00D4FF", bg: "rgba(0,212,255,0.05)", border: "rgba(0,212,255,0.2)", glow: "rgba(0,212,255,0.15)" },
+  emerald: { accent: "#00FF88", bg: "rgba(0,255,136,0.05)", border: "rgba(0,255,136,0.2)", glow: "rgba(0,255,136,0.15)" },
+  violet: { accent: "#7B61FF", bg: "rgba(123,97,255,0.05)", border: "rgba(123,97,255,0.2)", glow: "rgba(123,97,255,0.15)" },
+  amber: { accent: "#FFB800", bg: "rgba(255,184,0,0.05)", border: "rgba(255,184,0,0.2)", glow: "rgba(255,184,0,0.15)" },
 };
 
 const statusBadge: Record<string, string> = {
-  LIVE:  "text-green-400 bg-green-400/10 border-green-400/30",
+  LIVE: "text-green-400 bg-green-400/10 border-green-400/30",
   BUILT: "text-cyan-400 bg-cyan-400/10 border-cyan-400/30",
+  COMPLETED: "text-emerald-400 bg-emerald-400/10 border-emerald-400/30",
 };
 
 export default function ProjectArchive() {
   const [selected, setSelected] = useState<(typeof projects)[0] | null>(null);
 
   const featured = projects.filter((p) => p.featured);
-  const others   = projects.filter((p) => !p.featured);
+  const others = projects.filter((p) => !p.featured);
 
   return (
     <section className="py-12 md:py-24 px-5">
       <div className="max-w-6xl mx-auto">
-
-        {/* Section header */}
         <motion.div
           className="mb-8 md:mb-12"
           initial={{ opacity: 0, y: 20 }}
@@ -50,7 +49,6 @@ export default function ProjectArchive() {
           </p>
         </motion.div>
 
-        {/* ── MOBILE: Featured projects as dominant cards ── */}
         <div className="lg:hidden space-y-4 mb-6">
           {featured.map((project, i) => {
             const colors = colorMap[project.color] ?? colorMap.cyan;
@@ -70,7 +68,6 @@ export default function ProjectArchive() {
                 }}
               >
                 <div className="p-5">
-                  {/* Header row */}
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex-1 min-w-0">
                       <h3
@@ -82,7 +79,7 @@ export default function ProjectArchive() {
                       <div className="text-xs text-white/40 font-sans">{project.category}</div>
                     </div>
                     <div className="flex flex-col items-end gap-1.5 ml-3 shrink-0">
-                      <span className={`text-[10px] font-mono px-2 py-0.5 rounded border ${statusBadge[project.status]}`}>
+                      <span className={`text-[10px] font-mono px-2 py-0.5 rounded border ${statusBadge[project.status] ?? statusBadge.BUILT}`}>
                         {project.status}
                       </span>
                       {project.url && (
@@ -93,12 +90,10 @@ export default function ProjectArchive() {
                     </div>
                   </div>
 
-                  {/* Description — always shown for featured */}
                   <p className="text-sm text-white/55 leading-relaxed mb-3">
                     {project.description}
                   </p>
 
-                  {/* Tech tags */}
                   <div className="flex flex-wrap gap-1.5 mb-3">
                     {project.tech.slice(0, 4).map((t) => (
                       <span
@@ -130,7 +125,6 @@ export default function ProjectArchive() {
           })}
         </div>
 
-        {/* ── MOBILE: Other projects as minimal chip list ── */}
         <div className="lg:hidden mb-2">
           <p className="mobile-section-label mb-3">Other Projects</p>
           <div className="space-y-2">
@@ -157,7 +151,7 @@ export default function ProjectArchive() {
                       <div className="text-[10px] text-white/30 font-sans">{project.category}</div>
                     </div>
                   </div>
-                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded border ${statusBadge[project.status]}`}>
+                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded border ${statusBadge[project.status] ?? statusBadge.BUILT}`}>
                     {project.status}
                   </span>
                 </motion.div>
@@ -166,15 +160,12 @@ export default function ProjectArchive() {
           </div>
         </div>
 
-        {/* ── DESKTOP: Original grid layout ── */}
         <div className="hidden lg:block">
-          {/* Featured label */}
           <div className="flex items-center gap-3 mb-4">
             <span className="text-xs font-mono text-cyan-500/40 tracking-widest">FEATURED</span>
             <div className="h-px flex-1 bg-cyan-500/10" />
           </div>
 
-          {/* Featured projects grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
             {featured.map((project, i) => {
               const colors = colorMap[project.color] ?? colorMap.cyan;
@@ -190,7 +181,6 @@ export default function ProjectArchive() {
             })}
           </div>
 
-          {/* Other projects label */}
           <div className="flex items-center gap-3 mb-4">
             <span className="text-xs font-mono text-cyan-500/40 tracking-widest">OTHER PROJECTS</span>
             <div className="h-px flex-1 bg-cyan-500/10" />
@@ -214,7 +204,6 @@ export default function ProjectArchive() {
         </div>
       </div>
 
-      {/* Detail Modal — shared mobile + desktop */}
       <AnimatePresence>
         {selected && (
           <motion.div
@@ -250,7 +239,8 @@ export default function ProjectArchive() {
                       {selected.name}
                     </h3>
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className={`text-xs font-mono px-2 py-0.5 rounded-sm border ${statusBadge[selected.status]}`}>{selected.status}</span>
+                      <span className={`text-xs font-mono px-2 py-0.5 rounded-sm border ${statusBadge[selected.status] ?? statusBadge.BUILT}`}>{selected.status}</span>
+                      <span className="text-xs font-mono text-white/40">{selected.tag}</span>
                     </div>
                   </div>
                   <button
@@ -261,22 +251,43 @@ export default function ProjectArchive() {
                   </button>
                 </div>
 
-                {selected.url && (
-                  <motion.a
-                    href={selected.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-4 py-2.5 rounded-lg mb-6 text-sm font-mono font-medium w-fit"
-                    style={{
-                      background: `${colorMap[selected.color]?.accent}12`,
-                      border: `1px solid ${colorMap[selected.color]?.accent}35`,
-                      color: colorMap[selected.color]?.accent,
-                    }}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.97 }}
-                  >
-                    <Globe size={14} />VISIT LIVE SITE<ExternalLink size={12} />
-                  </motion.a>
+                {(selected.url || selected.github) && (
+                  <div className="flex flex-wrap gap-3 mb-6">
+                    {selected.url && (
+                      <motion.a
+                        href={selected.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-mono font-medium w-fit"
+                        style={{
+                          background: `${colorMap[selected.color]?.accent}12`,
+                          border: `1px solid ${colorMap[selected.color]?.accent}35`,
+                          color: colorMap[selected.color]?.accent,
+                        }}
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.97 }}
+                      >
+                        <Globe size={14} />VISIT LIVE SITE<ExternalLink size={12} />
+                      </motion.a>
+                    )}
+                    {selected.github && (
+                      <motion.a
+                        href={selected.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-mono font-medium w-fit"
+                        style={{
+                          background: "rgba(0,212,255,0.08)",
+                          border: "1px solid rgba(0,212,255,0.28)",
+                          color: "#00D4FF",
+                        }}
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.97 }}
+                      >
+                        <GitBranch size={14} />SOURCE CODE<ExternalLink size={12} />
+                      </motion.a>
+                    )}
+                  </div>
                 )}
 
                 <div className="mb-6">
@@ -340,7 +351,6 @@ export default function ProjectArchive() {
   );
 }
 
-/* Desktop-only card (original design) */
 function DesktopProjectCard({
   project,
   colors,
@@ -357,8 +367,9 @@ function DesktopProjectCard({
   const [hovered, setHovered] = useState(false);
 
   const statusBadgeLocal: Record<string, string> = {
-    LIVE:  "text-green-400 bg-green-400/10 border-green-400/30",
+    LIVE: "text-green-400 bg-green-400/10 border-green-400/30",
     BUILT: "text-cyan-400 bg-cyan-400/10 border-cyan-400/30",
+    COMPLETED: "text-emerald-400 bg-emerald-400/10 border-emerald-400/30",
   };
 
   return (
@@ -390,7 +401,7 @@ function DesktopProjectCard({
             <div className="text-xs font-mono text-cyan-500/50">{project.category}</div>
           </div>
           <div className="flex flex-col items-end gap-1.5 shrink-0 ml-2">
-            <span className={`text-xs font-mono px-2 py-0.5 rounded-sm border ${statusBadgeLocal[project.status]}`}>
+            <span className={`text-xs font-mono px-2 py-0.5 rounded-sm border ${statusBadgeLocal[project.status] ?? statusBadgeLocal.BUILT}`}>
               {project.status}
             </span>
           </div>

@@ -10,7 +10,6 @@ export default function Education() {
   return (
     <section className="py-24 px-4">
       <div className="max-w-6xl mx-auto">
-        {/* Section header */}
         <motion.div
           className="mb-12"
           initial={{ opacity: 0, y: 20 }}
@@ -30,7 +29,6 @@ export default function Education() {
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Degree card */}
           <motion.div
             className="jarvis-panel rounded-xl p-7 relative overflow-hidden"
             initial={{ opacity: 0, y: 24 }}
@@ -38,7 +36,6 @@ export default function Education() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            {/* Top accent */}
             <motion.div
               className="absolute top-0 left-0 right-0 h-0.5"
               style={{ background: "linear-gradient(90deg, #00D4FF, rgba(0,212,255,0.1))" }}
@@ -48,7 +45,6 @@ export default function Education() {
               transition={{ duration: 0.8 }}
             />
 
-            {/* Icon */}
             <div
               className="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
               style={{
@@ -66,7 +62,6 @@ export default function Education() {
             <div className="text-base font-mono text-cyan-400/65 mb-1">{edu.institution}</div>
             <div className="text-sm font-mono text-cyan-500/40 mb-5">{edu.location}</div>
 
-            {/* Meta row */}
             <div className="flex flex-wrap gap-4 mb-5">
               <div className="flex items-center gap-2 text-xs font-mono text-cyan-500/40">
                 <Calendar size={11} />
@@ -78,7 +73,6 @@ export default function Education() {
               </div>
             </div>
 
-            {/* Highlights */}
             <div className="space-y-2">
               {edu.highlights.map((h, i) => (
                 <motion.div
@@ -95,11 +89,9 @@ export default function Education() {
               ))}
             </div>
 
-            {/* Corner decoration */}
             <div className="absolute bottom-4 right-4 w-5 h-5 corner-br" />
           </motion.div>
 
-          {/* Concepts / Knowledge map */}
           <motion.div
             className="jarvis-panel rounded-xl p-7"
             initial={{ opacity: 0, y: 24 }}
@@ -135,16 +127,15 @@ export default function Education() {
               ))}
             </div>
 
-            {/* Focus areas */}
             <div className="mt-7 pt-5" style={{ borderTop: "1px solid rgba(0,212,255,0.08)" }}>
               <div className="text-xs font-mono text-cyan-500/35 tracking-widest mb-3">
                 CURRENT FOCUS
               </div>
               <div className="space-y-2">
                 {[
-                  "Production-grade backend systems with NestJS & PostgreSQL",
-                  "AI/ML integration and LLM-powered product development",
-                  "System design, scalability, and distributed architectures",
+                  "Idempotent payment ledgers & distributed transaction locks (PostgreSQL, Redis)",
+                  "Edge-serverless APIs & compliance-hardened SaaS (ISO 27001, SOC 2, GDPR)",
+                  "Applied AI systems across multi-engine LLMs, voice AI & threat intelligence",
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-2 text-sm text-cyan-100/50">
                     <div

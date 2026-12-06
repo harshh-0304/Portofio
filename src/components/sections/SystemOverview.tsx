@@ -41,12 +41,10 @@ export default function SystemOverview() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
-  // Hidden on mobile — stats already shown in HeroProfile
   return (
     <div className="hidden lg:block">
       <section ref={ref} className="py-16 md:py-24 px-4">
         <div className="max-w-6xl mx-auto">
-          {/* Section header */}
           <motion.div
             className="mb-12"
             initial={{ opacity: 0, y: 20 }}
@@ -69,7 +67,6 @@ export default function SystemOverview() {
             </p>
           </motion.div>
 
-          {/* Metrics grid */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {metrics.map((metric, i) => (
               <motion.div
@@ -81,7 +78,6 @@ export default function SystemOverview() {
                 whileHover={{ scale: 1.03 }}
                 className="jarvis-panel rounded-xl p-6 relative overflow-hidden group hud-card cursor-default"
               >
-                {/* Background number */}
                 <div
                   className="absolute -right-4 -bottom-4 text-8xl font-bold font-mono opacity-5 text-cyan-400 select-none"
                   style={{ lineHeight: 1 }}
@@ -89,7 +85,6 @@ export default function SystemOverview() {
                   {metric.value}
                 </div>
 
-                {/* Corner decoration */}
                 <div
                   className="absolute top-0 right-0 w-6 h-6"
                   style={{
@@ -98,12 +93,10 @@ export default function SystemOverview() {
                   }}
                 />
 
-                {/* Index */}
                 <div className="text-xs font-mono text-cyan-500/30 tracking-widest mb-4">
                   SYS.{String(i + 1).padStart(2, "0")}
                 </div>
 
-                {/* Value */}
                 <div className="text-4xl md:text-5xl font-bold font-mono neon-cyan mb-2">
                   <AnimatedCounter
                     target={metric.value}
@@ -112,12 +105,10 @@ export default function SystemOverview() {
                   />
                 </div>
 
-                {/* Label */}
                 <div className="text-xs font-mono text-cyan-400/60 tracking-widest uppercase">
                   {metric.label}
                 </div>
 
-                {/* Progress line */}
                 <motion.div
                   className="absolute bottom-0 left-0 h-0.5"
                   style={{
@@ -133,7 +124,6 @@ export default function SystemOverview() {
             ))}
           </div>
 
-          {/* Additional info bar */}
           <motion.div
             className="mt-8 jarvis-panel rounded-lg p-4 flex flex-wrap justify-between gap-4"
             initial={{ opacity: 0, y: 20 }}
@@ -142,10 +132,10 @@ export default function SystemOverview() {
             transition={{ duration: 0.6, delay: 0.6 }}
           >
             {[
-              { label: "AVAILABILITY", value: "IMMEDIATE", color: "text-green-400" },
+              { label: "AVAILABILITY", value: "OPEN TO ROLES", color: "text-green-400" },
               { label: "TIMEZONE", value: "IST (UTC+5:30)", color: "text-cyan-400" },
               { label: "WORK MODE", value: "REMOTE / HYBRID / ONSITE", color: "text-cyan-400" },
-              { label: "EXPERTISE", value: "FULL STACK + AI", color: "text-cyan-400" },
+              { label: "EXPERTISE", value: "BACKEND + FINTECH + AI", color: "text-cyan-400" },
             ].map((item) => (
               <div key={item.label} className="text-center">
                 <div className="text-xs font-mono text-cyan-500/30 tracking-widest mb-1">

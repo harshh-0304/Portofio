@@ -13,49 +13,48 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Harsh Jadav — Backend Engineer, Full Stack & AI Developer | Portfolio",
+  title: "Harsh Jadav — Software Engineer | Backend, FinTech & AI Systems",
   description:
-    "Harsh Jadav is a Backend Engineer and Full Stack Developer based in Ahmedabad, Gujarat, India. Specializing in Node.js, NestJS, TypeScript, PostgreSQL, Prisma ORM, REST APIs, AWS, and React. Experienced in AI engineering and gaming platform integrations.",
+    "Harsh Jadav is a Software Engineer based in Ahmedabad, India specializing in TypeScript, Python, idempotent backend ledgers, edge-serverless platforms, application security, and production AI systems.",
   keywords: [
     "Harsh Jadav",
+    "Software Engineer",
     "Backend Engineer",
     "Full Stack Developer",
-    "AI Engineer",
-    "Node.js Developer",
-    "NestJS Developer",
-    "TypeScript Developer",
+    "FinTech Backend",
+    "TypeScript",
+    "Python",
+    "NestJS",
+    "FastAPI",
+    "Next.js",
     "PostgreSQL",
-    "Prisma ORM",
-    "REST API Developer",
-    "Software Engineer",
-    "Gaming Platform Integration",
-    "AWS Developer",
-    "React Developer",
-    "Portfolio",
+    "Cloudflare Workers",
+    "AWS",
+    "AI Systems",
+    "Application Security",
     "Ahmedabad Developer",
-    "Gujarat Developer",
     "India Software Engineer",
   ],
-  authors: [{ name: "Harsh Jadav", url: "https://harshjadav.dev" }],
+  authors: [{ name: "Harsh Jadav", url: "https://www.harshjadav.com" }],
   creator: "Harsh Jadav",
-  metadataBase: new URL("https://harshjadav.dev"),
+  metadataBase: new URL("https://portofio-psi.vercel.app"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://harshjadav.dev",
-    title: "Harsh Jadav — Backend Engineer, Full Stack & AI Developer",
+    url: "https://portofio-psi.vercel.app",
+    title: "Harsh Jadav — Software Engineer | Backend, FinTech & AI Systems",
     description:
-      "Backend Engineer and Full Stack Developer based in Ahmedabad, Gujarat, India. Specializing in Node.js, NestJS, TypeScript, PostgreSQL, Prisma ORM, REST APIs, AWS, React, and AI engineering.",
-    siteName: "Harsh Jadav Portfolio",
+      "Software Engineer based in Ahmedabad, India specializing in TypeScript, Python, idempotent payment ledgers, edge-serverless platforms, security auditing, and applied AI pipelines.",
+    siteName: "HARSH.OS — Harsh Jadav",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Harsh Jadav — Backend Engineer, Full Stack & AI Developer",
+    title: "Harsh Jadav — Software Engineer | Backend, FinTech & AI Systems",
     description:
-      "Backend Engineer and Full Stack Developer from Ahmedabad, Gujarat, India. Node.js, NestJS, TypeScript, PostgreSQL, AWS, React, and AI engineering.",
+      "Software Engineer specializing in idempotent backend systems, edge platforms, security hardening, and production AI pipelines in TypeScript and Python.",
     creator: "@harshjadav",
   },
   robots: {
@@ -85,10 +84,10 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Harsh Jadav",
-  url: "https://harshjadav.dev",
-  jobTitle: "Backend Engineer & Full Stack Developer",
+  url: "https://www.harshjadav.com",
+  jobTitle: "Software Engineer",
   description:
-    "Backend Engineer and Full Stack Developer based in Ahmedabad, Gujarat, India. Specializing in Node.js, NestJS, TypeScript, PostgreSQL, Prisma ORM, REST APIs, AWS, React, and AI engineering.",
+    "Software Engineer specializing in TypeScript, Python, idempotent backend ledgers, edge-serverless platforms, application security, and production AI systems.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Ahmedabad",
@@ -96,22 +95,23 @@ const jsonLd = {
     addressCountry: "IN",
   },
   knowsAbout: [
-    "Node.js",
-    "NestJS",
     "TypeScript",
+    "Python",
+    "NestJS",
+    "FastAPI",
+    "Django",
+    "Next.js",
     "PostgreSQL",
-    "Prisma ORM",
-    "REST API",
-    "AWS",
-    "React",
+    "Cloudflare Workers",
+    "Docker",
+    "Application Security",
     "AI Engineering",
-    "Gaming Platform Integration",
-    "Full Stack Development",
-    "Backend Engineering",
+    "Distributed Systems",
   ],
   sameAs: [
+    "https://www.harshjadav.com",
     "https://github.com/harshh-0304",
-    "https://linkedin.com/in/harshjadav",
+    "https://www.linkedin.com/in/harshh33/",
   ],
 };
 
@@ -127,7 +127,6 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Google Analytics */}
         <script
           async
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
@@ -142,7 +141,6 @@ export default function RootLayout({
             `,
           }}
         />
-        {/* JSON-LD Structured Data */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

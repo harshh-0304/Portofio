@@ -18,6 +18,7 @@ const badgeStyle: Record<string, { text: string; border: string; bg: string }> =
   CONTRACT: { text: "text-violet-400", border: "border-violet-400/30", bg: "bg-violet-400/5" },
   "AI ENGINEERING": { text: "text-amber-400", border: "border-amber-400/30", bg: "bg-amber-400/5" },
   BACKEND: { text: "text-emerald-400", border: "border-emerald-400/30", bg: "bg-emerald-400/5" },
+  "FULL-STACK": { text: "text-green-400", border: "border-green-400/30", bg: "bg-green-400/5" },
 };
 
 export default function ExperienceDatabase() {
@@ -26,7 +27,6 @@ export default function ExperienceDatabase() {
   return (
     <section className="py-12 md:py-24 px-5">
       <div className="max-w-5xl mx-auto">
-        {/* Section header */}
         <motion.div
           className="mb-8 md:mb-14"
           initial={{ opacity: 0, y: 20 }}
@@ -34,13 +34,11 @@ export default function ExperienceDatabase() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          {/* Desktop section label */}
           <div className="hidden md:flex items-center gap-3 mb-3">
             <div className="h-px flex-1 max-w-[60px] bg-gradient-to-r from-transparent to-cyan-500/50" />
             <span className="text-xs font-mono text-cyan-500/50 tracking-[0.3em]">SECTION 02</span>
             <div className="h-px flex-1 bg-cyan-500/20" />
           </div>
-          {/* Mobile: plain label */}
           <p className="mobile-section-label md:hidden mb-2">Work Experience</p>
           <h2 className="text-2xl md:text-4xl font-bold font-mono neon-cyan">
             <span className="md:hidden">Experience</span>
@@ -51,9 +49,7 @@ export default function ExperienceDatabase() {
           </p>
         </motion.div>
 
-        {/* Timeline */}
         <div className="relative">
-          {/* Vertical line */}
           <div
             className="absolute left-[15px] md:left-[19px] top-0 bottom-0 w-px"
             style={{ background: "linear-gradient(180deg, rgba(0,212,255,0.3) 0%, rgba(0,212,255,0.03) 100%)" }}
@@ -73,7 +69,6 @@ export default function ExperienceDatabase() {
                   transition={{ duration: 0.45, delay: i * 0.08 }}
                   className="relative pl-10 md:pl-14"
                 >
-                  {/* Timeline dot */}
                   <div className="absolute left-0 top-4 flex items-center justify-center">
                     <div
                       className="w-7 h-7 md:w-9 md:h-9 rounded-full flex items-center justify-center"
@@ -89,7 +84,6 @@ export default function ExperienceDatabase() {
                     </div>
                   </div>
 
-                  {/* Card — Betorra gets left accent */}
                   <motion.div
                     onClick={() => setSelected(exp)}
                     className="jarvis-panel rounded-xl p-4 md:p-5 cursor-pointer group relative overflow-hidden"
@@ -101,7 +95,6 @@ export default function ExperienceDatabase() {
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex-1 min-w-0">
-                        {/* Title + Company */}
                         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mb-1">
                           <h3 className="text-sm md:text-base font-bold font-mono text-white/90 group-hover:text-cyan-300 transition-colors">
                             {exp.title}
@@ -122,18 +115,15 @@ export default function ExperienceDatabase() {
                           )}
                         </div>
 
-                        {/* Period */}
                         <div className="flex items-center gap-2 text-[11px] font-mono text-white/30 mb-2.5">
                           <Calendar size={9} />
                           {exp.period} · {exp.type}
                         </div>
 
-                        {/* Summary — more readable on mobile */}
                         <p className="text-xs md:text-xs text-white/50 leading-relaxed mb-3">
                           {exp.summary}
                         </p>
 
-                        {/* Tech tags */}
                         <div className="flex flex-wrap gap-1.5">
                           {exp.stack.slice(0, 4).map((tech) => (
                             <span
@@ -156,7 +146,6 @@ export default function ExperienceDatabase() {
                         </div>
                       </div>
 
-                      {/* Right: status + badge */}
                       <div className="flex flex-col items-end gap-2 shrink-0">
                         <span
                           className={`text-[10px] font-mono px-2 py-0.5 rounded border tracking-wide ${bs.text} ${bs.border} ${bs.bg}`}
@@ -188,7 +177,6 @@ export default function ExperienceDatabase() {
         </div>
       </div>
 
-      {/* Detail Modal */}
       <AnimatePresence>
         {selected && (
           <motion.div
@@ -222,7 +210,6 @@ export default function ExperienceDatabase() {
               />
 
               <div className="p-7">
-                {/* Header */}
                 <div className="flex items-start justify-between mb-6">
                   <div>
                     <div className="text-xs font-mono text-cyan-500/40 tracking-[0.3em] mb-2">
@@ -253,7 +240,6 @@ export default function ExperienceDatabase() {
                   </button>
                 </div>
 
-                {/* Meta */}
                 <div className="grid grid-cols-3 gap-3 mb-6">
                   {[
                     { label: "PERIOD", value: selected.period },
@@ -267,7 +253,6 @@ export default function ExperienceDatabase() {
                   ))}
                 </div>
 
-                {/* Responsibilities */}
                 <div className="mb-6">
                   <div className="flex items-center gap-2 mb-3 text-xs font-mono text-cyan-500/45 tracking-widest">
                     <Code2 size={11} />
@@ -289,7 +274,6 @@ export default function ExperienceDatabase() {
                   </div>
                 </div>
 
-                {/* Highlights */}
                 <div className="mb-6">
                   <div className="flex items-center gap-2 mb-3 text-xs font-mono text-cyan-500/45 tracking-widest">
                     <CheckCircle size={11} className="text-green-400/60" />
@@ -311,7 +295,6 @@ export default function ExperienceDatabase() {
                   </div>
                 </div>
 
-                {/* Stack */}
                 <div className="mb-5">
                   <div className="text-xs font-mono text-cyan-500/45 tracking-widest mb-3">TECH STACK</div>
                   <div className="flex flex-wrap gap-2">
@@ -331,7 +314,6 @@ export default function ExperienceDatabase() {
                   </div>
                 </div>
 
-                {/* Summary */}
                 <div
                   className="rounded-lg p-4"
                   style={{ background: "rgba(0,255,136,0.04)", border: "1px solid rgba(0,255,136,0.13)" }}

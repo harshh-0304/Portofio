@@ -116,10 +116,19 @@ export default function CommandPalette({ onNavigate }: Props) {
       category: "EXTERNAL",
     },
     {
+      id: "website",
+      label: "Open harshjadav.com",
+      description: "Visit main portfolio site",
+      action: () => window.open("https://www.harshjadav.com", "_blank"),
+      category: "EXTERNAL",
+    },
+    {
       id: "email",
       label: "Send Email",
       description: "Compose email to Harsh Jadav",
-      action: () => (window.location.href = "mailto:bakasakuta33@gmail.com"),
+      action: () => {
+        window.open("mailto:bakasakuta33@gmail.com", "_self");
+      },
       category: "ACTION",
     },
   ];
@@ -161,10 +170,6 @@ export default function CommandPalette({ onNavigate }: Props) {
     }
   }, [open]);
 
-  useEffect(() => {
-    setActiveIndex(0);
-  }, [query]);
-
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowDown") {
       e.preventDefault();
@@ -179,7 +184,6 @@ export default function CommandPalette({ onNavigate }: Props) {
     }
   };
 
-  // Group by category
   const grouped = filtered.reduce(
     (acc, cmd) => {
       if (!acc[cmd.category]) acc[cmd.category] = [];
@@ -191,7 +195,6 @@ export default function CommandPalette({ onNavigate }: Props) {
 
   return (
     <>
-      {/* Keyboard hint (fixed bottom) */}
       <motion.div
         className="fixed bottom-6 right-6 z-40"
         initial={{ opacity: 0, y: 20 }}
@@ -227,7 +230,6 @@ export default function CommandPalette({ onNavigate }: Props) {
         </motion.button>
       </motion.div>
 
-      {/* Palette modal */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -236,16 +238,15 @@ export default function CommandPalette({ onNavigate }: Props) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
-            {/* Backdrop */}
             <motion.div
               className="absolute inset-0 cmd-overlay"
               onClick={() => {
                 setOpen(false);
                 setQuery("");
+                setActiveIndex(0);
               }}
             />
 
-            {/* Palette */}
             <motion.div
               className="relative w-full max-w-2xl rounded-xl overflow-hidden"
               style={{
@@ -260,7 +261,6 @@ export default function CommandPalette({ onNavigate }: Props) {
               exit={{ scale: 0.95, y: -20, opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 400 }}
             >
-              {/* Top glow */}
               <div
                 className="absolute top-0 left-0 right-0 h-px"
                 style={{
@@ -269,7 +269,6 @@ export default function CommandPalette({ onNavigate }: Props) {
                 }}
               />
 
-              {/* Search input */}
               <div
                 className="flex items-center gap-3 px-4 py-4 border-b"
                 style={{ borderColor: "rgba(0,212,255,0.1)" }}
@@ -279,14 +278,20 @@ export default function CommandPalette({ onNavigate }: Props) {
                   ref={inputRef}
                   type="text"
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setActiveIndex(0);
+                  }}
                   onKeyDown={handleKeyDown}
                   placeholder="Type a command or search..."
                   className="flex-1 bg-transparent font-mono text-sm text-cyan-100 outline-none placeholder:text-cyan-500/25 tracking-wider"
                 />
                 {query && (
                   <button
-                    onClick={() => setQuery("")}
+                    onClick={() => {
+                      setQuery("");
+                      setActiveIndex(0);
+                    }}
                     className="text-cyan-500/40 hover:text-cyan-400 transition-colors"
                   >
                     <X size={14} />
@@ -300,7 +305,6 @@ export default function CommandPalette({ onNavigate }: Props) {
                 </kbd>
               </div>
 
-              {/* Commands */}
               <div className="max-h-[420px] overflow-y-auto p-2">
                 {Object.keys(grouped).length === 0 ? (
                   <div className="text-center py-8 text-cyan-500/30 font-mono text-sm">
@@ -389,7 +393,6 @@ export default function CommandPalette({ onNavigate }: Props) {
                 )}
               </div>
 
-              {/* Footer */}
               <div
                 className="flex items-center justify-between px-4 py-2 border-t"
                 style={{ borderColor: "rgba(0,212,255,0.08)" }}

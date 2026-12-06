@@ -11,12 +11,6 @@ export default function HeroProfile() {
 
   return (
     <section className="relative">
-
-      {/* ══════════════════════════════════════════════
-          MOBILE HERO — lg:hidden
-          Restrained, handcrafted — Linear/Arc feel
-          Target: 390×844 (iPhone 13/14/15)
-      ══════════════════════════════════════════════ */}
       <div
         className="lg:hidden min-h-screen flex flex-col px-5"
         style={{
@@ -24,29 +18,23 @@ export default function HeroProfile() {
           paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 80px)",
         }}
       >
-
-        {/* Photo + name row */}
         <motion.div
           className="flex items-center gap-4 mb-6"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1, duration: 0.5 }}
         >
-          {/* Avatar — animated rings & scan line */}
           <div className="relative shrink-0 w-16 h-16">
-            {/* Slow ring */}
             <motion.div
               className="absolute inset-[-6px] rounded-full border border-cyan-500/20"
               animate={{ rotate: 360 }}
               transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
             />
-            {/* Fast dashed ring */}
             <motion.div
               className="absolute inset-[-2px] rounded-full border border-dashed border-cyan-500/35"
               animate={{ rotate: -360 }}
               transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
             />
-            {/* Glow ring */}
             <motion.div
               className="absolute inset-[-2px] rounded-full"
               style={{
@@ -57,7 +45,6 @@ export default function HeroProfile() {
             />
             <div className="relative w-16 h-16 rounded-full overflow-hidden border border-cyan-500/50">
               <Image src={profile.avatar} alt="Harsh Jadav" fill className="object-cover" priority />
-              {/* Scan line */}
               <motion.div
                 className="absolute left-0 right-0 h-[1px] bg-cyan-400"
                 style={{ boxShadow: "0 0 4px rgba(0,212,255,0.6)" }}
@@ -65,14 +52,12 @@ export default function HeroProfile() {
                 transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
               />
             </div>
-            {/* Online dot */}
             <div
               className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-green-400 border-2 border-[#030A0E]"
               style={{ boxShadow: "0 0 8px rgba(0,255,136,0.6)" }}
             />
           </div>
 
-          {/* Name + role */}
           <div className="flex-1 min-w-0">
             <h1 className="text-[1.6rem] font-bold font-mono neon-cyan tracking-tight leading-none mb-1">
               {profile.name}
@@ -86,7 +71,6 @@ export default function HeroProfile() {
           </div>
         </motion.div>
 
-        {/* Availability — glowing, pulsing pill */}
         <motion.div
           className="flex items-center gap-2 mb-6 self-start px-3 py-1.5 rounded-full"
           style={{
@@ -105,23 +89,20 @@ export default function HeroProfile() {
             transition={{ duration: 1.5, repeat: Infinity }}
           />
           <span className="text-[10px] font-mono text-green-400 tracking-[0.1em] neon-green uppercase">
-            Available for opportunities
+            Available for engineering roles
           </span>
         </motion.div>
 
-        {/* About — short, readable */}
         <motion.p
           className="text-sm text-white/55 leading-relaxed mb-8"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.25 }}
         >
-          Backend Engineer with production experience building scalable REST APIs,
-          transaction processing systems, and multi-provider integrations.
-          Currently at Betorra — NestJS · TypeScript · PostgreSQL · AWS.
+          Software engineer specializing in idempotent payment ledgers, edge-serverless platforms,
+          application security, and production AI pipelines in TypeScript and Python.
         </motion.p>
 
-        {/* 4 quick stats — horizontal strip */}
         <motion.div
           className="grid grid-cols-4 gap-2 mb-8"
           initial={{ opacity: 0, y: 8 }}
@@ -129,7 +110,7 @@ export default function HeroProfile() {
           transition={{ delay: 0.3 }}
         >
           {[
-            { value: "1+", label: "Years" },
+            { value: "2+", label: "Years" },
             { value: `${projects.length}`, label: "Projects" },
             { value: `${totalTech}+`, label: "Skills" },
             { value: `${activeRoles}`, label: "Active" },
@@ -145,14 +126,12 @@ export default function HeroProfile() {
           ))}
         </motion.div>
 
-        {/* CTA Buttons — 2 primary, 2 secondary */}
         <motion.div
           className="flex flex-col gap-3"
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35 }}
         >
-          {/* Primary row */}
           <div className="grid grid-cols-2 gap-3">
             <motion.a
               href={profile.github}
@@ -175,7 +154,6 @@ export default function HeroProfile() {
               <ExternalLink size={14} />LinkedIn
             </motion.a>
           </div>
-          {/* Secondary row */}
           <div className="grid grid-cols-2 gap-3">
             <motion.a
               href={profile.resumeUrl}
@@ -198,13 +176,8 @@ export default function HeroProfile() {
         </motion.div>
       </div>
 
-      {/* ══════════════════════════════════════════════
-          DESKTOP HERO — hidden lg:flex (original layout, untouched)
-      ══════════════════════════════════════════════ */}
       <div className="hidden lg:flex relative min-h-screen items-center px-4 pt-20 pb-10">
         <div className="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-[280px_1fr_260px] gap-8 items-center">
-
-          {/* LEFT: Photo + status */}
           <motion.div className="flex flex-col items-center gap-6" initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.1 }}>
             <div className="relative">
               <motion.div className="absolute rounded-full" style={{ inset: "-28px", border: "1px solid rgba(0,212,255,0.12)" }} animate={{ rotate: 360 }} transition={{ duration: 25, repeat: Infinity, ease: "linear" }} />
@@ -224,7 +197,7 @@ export default function HeroProfile() {
               <motion.div className="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-green-400 border-2 border-[#030A0E]" style={{ boxShadow: "0 0 8px rgba(0,255,136,0.7)" }} animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 2, repeat: Infinity }} />
             </div>
             <div className="grid grid-cols-2 gap-2 w-full max-w-[220px]">
-              {[{ label: "STATUS", value: "ACTIVE", green: true }, { label: "LOCATION", value: "INDIA" }, { label: "EXPERIENCE", value: "1+ YR" }, { label: "OPEN TO", value: "WORK" }].map((item) => (
+              {[{ label: "STATUS", value: "ACTIVE", green: true }, { label: "LOCATION", value: "INDIA" }, { label: "EXPERIENCE", value: "2+ YRS" }, { label: "OPEN TO", value: "WORK" }].map((item) => (
                 <motion.div key={item.label} className="jarvis-panel rounded-lg p-2 text-center" whileHover={{ scale: 1.04 }}>
                   <div className="text-[10px] font-mono text-cyan-500/35 tracking-wider mb-0.5">{item.label}</div>
                   <div className={`text-xs font-mono font-bold tracking-widest ${item.green ? "text-green-400" : "text-cyan-400"}`}>{item.value}</div>
@@ -235,12 +208,11 @@ export default function HeroProfile() {
               <motion.div className="w-2 h-2 rounded-full bg-green-400 shrink-0" animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1.5, repeat: Infinity }} />
               <div>
                 <div className="text-[10px] font-mono text-green-400 tracking-widest font-bold leading-tight">AVAILABLE</div>
-                <div className="text-[9px] font-mono text-green-400/40 tracking-wider leading-tight">FOR OPPORTUNITIES</div>
+                <div className="text-[9px] font-mono text-green-400/40 tracking-wider leading-tight">FOR ENGINEERING ROLES</div>
               </div>
             </motion.div>
           </motion.div>
 
-          {/* CENTER: Main info */}
           <motion.div className="flex flex-col" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.25 }}>
             <motion.div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm mb-5 w-fit font-mono text-xs tracking-widest" style={{ background: "rgba(0,212,255,0.07)", border: "1px solid rgba(0,212,255,0.2)", color: "#00D4FF" }} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}>
               <motion.span className="w-1.5 h-1.5 rounded-full bg-green-400 inline-block" animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1.5, repeat: Infinity }} />
@@ -250,11 +222,14 @@ export default function HeroProfile() {
               <span className="neon-cyan font-mono tracking-tight">{profile.name}</span>
             </motion.h1>
             <motion.div className="text-lg md:text-xl font-mono text-cyan-400/65 mb-1 tracking-wide" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.65 }}>
-              <span className="text-cyan-500/30">// </span>{profile.role}
+              <span className="text-cyan-500/30">{"// "}</span>{profile.role}, Backend &amp; Full-Stack
             </motion.div>
             <motion.div className="text-sm font-mono text-cyan-500/35 mb-6 tracking-widest" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.72 }}>{profile.tagline}</motion.div>
             <motion.div className="flex items-center gap-2 text-xs font-mono text-cyan-500/40 mb-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.78 }}>
-              <MapPin size={12} />{profile.location}
+              <MapPin size={12} />{profile.location} ·{" "}
+              <a href={profile.website} target="_blank" rel="noopener noreferrer" className="text-cyan-400/70 hover:text-cyan-300 underline underline-offset-4">
+                harshjadav.com
+              </a>
             </motion.div>
             <motion.div className="jarvis-panel rounded-xl p-5 mb-7" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85 }}>
               <div className="flex items-center gap-2 mb-2.5 text-xs font-mono text-cyan-500/35 tracking-widest">ABOUT ME</div>
@@ -268,12 +243,11 @@ export default function HeroProfile() {
             </motion.div>
           </motion.div>
 
-          {/* RIGHT: Live system stats */}
           <motion.div className="hidden lg:flex flex-col gap-3" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.35 }}>
             <div className="text-xs font-mono text-cyan-500/35 tracking-[0.25em] mb-1">SYSTEM STATUS</div>
             {[
-              { label: "EXPERIENCE", val: "1+ YR", sub: "Production" },
-              { label: "PROJECTS", val: `${projects.length}+`, sub: "Live & Built" },
+              { label: "EXPERIENCE", val: "2+ YRS", sub: "In Tech" },
+              { label: "PROJECTS", val: `${projects.length}+`, sub: "Shipped Systems" },
               { label: "TECH STACK", val: `${totalTech}+`, sub: "Core Tools" },
               { label: "ACTIVE ROLES", val: `${activeRoles}`, sub: "Current" },
             ].map((stat, i) => (
@@ -289,22 +263,20 @@ export default function HeroProfile() {
             <div className="jarvis-panel rounded-xl px-4 py-4 mt-1">
               <div className="text-[10px] font-mono text-cyan-500/35 tracking-widest mb-3">CORE STACK</div>
               <div className="flex flex-wrap gap-1.5">
-                {["NestJS", "TypeScript", "PostgreSQL", "React", "Python", "AWS"].map((t) => (
+                {["TypeScript", "Next.js 16", "Python", "NestJS", "FastAPI", "PostgreSQL", "Workers", "Docker"].map((t) => (
                   <span key={t} className="text-[10px] font-mono px-2 py-0.5 rounded" style={{ background: "rgba(0,212,255,0.06)", border: "1px solid rgba(0,212,255,0.15)", color: "rgba(0,212,255,0.65)" }}>{t}</span>
                 ))}
               </div>
             </div>
             <motion.div className="rounded-xl px-4 py-3" style={{ background: "rgba(0,255,136,0.04)", border: "1px solid rgba(0,255,136,0.15)" }} animate={{ borderColor: ["rgba(0,255,136,0.1)", "rgba(0,255,136,0.25)", "rgba(0,255,136,0.1)"] }} transition={{ duration: 3, repeat: Infinity }}>
-              <div className="text-[10px] font-mono text-green-400/40 tracking-widest mb-1">CURRENTLY AT</div>
-              <div className="text-sm font-mono font-bold text-green-400">Betorra</div>
-              <div className="text-[10px] font-mono text-green-400/40 mt-0.5">Backend Engineer · Jan 2026</div>
+              <div className="text-[10px] font-mono text-green-400/40 tracking-widest mb-1">CURRENT FOCUS</div>
+              <div className="text-sm font-mono font-bold text-green-400">Enterprise FinTech &amp; SaaS</div>
+              <div className="text-[10px] font-mono text-green-400/40 mt-0.5">Software Engineer · Jul 2026</div>
             </motion.div>
           </motion.div>
-
         </div>
       </div>
 
-      {/* Scroll indicator — desktop only */}
       <motion.div className="hidden lg:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-1.5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.5 }}>
         <div className="text-[10px] font-mono text-cyan-500/25 tracking-widest">SCROLL TO EXPLORE</div>
         <motion.div className="w-px h-10 bg-gradient-to-b from-cyan-500/40 to-transparent" animate={{ scaleY: [1, 0.5, 1], opacity: [0.4, 0.9, 0.4] }} transition={{ duration: 2, repeat: Infinity }} />

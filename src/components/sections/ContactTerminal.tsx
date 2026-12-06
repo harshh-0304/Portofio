@@ -9,6 +9,7 @@ import {
   Terminal,
   Send,
   ChevronRight,
+  Globe,
 } from "lucide-react";
 import { useState } from "react";
 import { profile } from "@/lib/data";
@@ -47,6 +48,14 @@ const links = [
     command: "download resume",
     download: true,
   },
+  {
+    icon: Globe,
+    label: "Website",
+    sub: "harshjadav.com",
+    href: profile.website,
+    color: "#FFB800",
+    command: "open website",
+  },
 ];
 
 export default function ContactTerminal() {
@@ -63,9 +72,10 @@ export default function ContactTerminal() {
     const responses: Record<string, string> = {
       "open github": "> LAUNCHING GITHUB PROFILE...",
       "open linkedin": "> OPENING LINKEDIN CONNECTION...",
+      "open website": "> OPENING HARSHJADAV.COM...",
       "send email": "> INITIATING EMAIL CLIENT...",
       "download resume": "> DOWNLOADING ENGINEER PROFILE PDF...",
-      help: "> COMMANDS: open github | open linkedin | send email | download resume",
+      help: "> COMMANDS: open github | open linkedin | open website | send email | download resume",
       clear: "__CLEAR__",
     };
 
@@ -89,7 +99,6 @@ export default function ContactTerminal() {
     <section className="py-12 md:py-24 px-5">
       <div className="max-w-6xl mx-auto">
 
-        {/* Section header */}
         <motion.div
           className="mb-8 md:mb-12"
           initial={{ opacity: 0, y: 20 }}
@@ -115,7 +124,6 @@ export default function ContactTerminal() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
 
-          {/* ── MOBILE: clean touch-friendly links ── */}
           <div className="md:hidden space-y-2.5">
             {links.map((link, i) => {
               const Icon = link.icon;
@@ -151,7 +159,6 @@ export default function ContactTerminal() {
               );
             })}
 
-            {/* Availability — static, no pulse */}
             <motion.div
               className="flex items-center gap-3 p-4 rounded-xl mt-2"
               style={{ background: "rgba(0,255,136,0.04)", border: "1px solid rgba(0,255,136,0.14)" }}
@@ -168,7 +175,6 @@ export default function ContactTerminal() {
             </motion.div>
           </div>
 
-          {/* ── DESKTOP: contact cards ── */}
           <motion.div
             className="hidden md:block space-y-4"
             initial={{ opacity: 0, x: -20 }}
@@ -227,7 +233,6 @@ export default function ContactTerminal() {
                     />
                   </div>
 
-                  {/* Scan on hover — desktop only */}
                   {isHov && (
                     <motion.div
                       className="absolute top-0 bottom-0 w-0.5"
@@ -240,7 +245,6 @@ export default function ContactTerminal() {
               );
             })}
 
-            {/* Availability banner */}
             <motion.div
               className="p-4 rounded-xl"
               style={{ background: "rgba(0,255,136,0.04)", border: "1px solid rgba(0,255,136,0.2)" }}
@@ -267,7 +271,6 @@ export default function ContactTerminal() {
             </motion.div>
           </motion.div>
 
-          {/* Terminal — desktop only */}
           <motion.div
             className="hidden md:block rounded-xl overflow-hidden"
             style={{ background: "rgba(0,0,0,0.7)", border: "1px solid rgba(0,212,255,0.2)" }}
@@ -276,7 +279,6 @@ export default function ContactTerminal() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            {/* Terminal header */}
             <div
               className="flex items-center gap-2 px-4 py-3 border-b"
               style={{ borderColor: "rgba(0,212,255,0.15)" }}
@@ -292,7 +294,6 @@ export default function ContactTerminal() {
               </div>
             </div>
 
-            {/* Output */}
             <div className="p-4 font-mono text-xs space-y-1 min-h-[200px] max-h-[280px] overflow-y-auto">
               {terminalLines.map((line, i) => (
                 <motion.div
@@ -313,7 +314,6 @@ export default function ContactTerminal() {
               ))}
             </div>
 
-            {/* Input */}
             <form
               onSubmit={handleSubmit}
               className="flex items-center gap-2 px-4 py-3 border-t"
@@ -332,7 +332,6 @@ export default function ContactTerminal() {
           </motion.div>
         </div>
 
-        {/* Footer */}
         <motion.div
           className="mt-16 pt-8 border-t border-white/5 text-center"
           initial={{ opacity: 0 }}
@@ -340,7 +339,7 @@ export default function ContactTerminal() {
           viewport={{ once: true }}
           transition={{ delay: 0.3 }}
         >
-          <div className="text-xs text-white/20">© 2025 Harsh Jadav</div>
+          <div className="text-xs text-white/20">&copy; {new Date().getFullYear()} Harsh Jadav</div>
           <div className="text-[11px] text-white/12 mt-1">
             Built with Next.js · TypeScript · Framer Motion
           </div>

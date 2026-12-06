@@ -2,12 +2,11 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
-import { Server, Monitor, Database, Brain, Wrench, Code2, LucideIcon, ChevronRight } from "lucide-react";
+import { Server, Monitor, Database, Brain, Shield, Cloud, Wrench, Code2, LucideIcon, ChevronRight } from "lucide-react";
 import { skills } from "@/lib/data";
 
-const iconMap: Record<string, LucideIcon> = { Server, Monitor, Database, Brain, Wrench, Code2 };
+const iconMap: Record<string, LucideIcon> = { Server, Monitor, Database, Brain, Shield, Cloud, Wrench, Code2 };
 
-/* ─── Mobile accordion item ─── */
 function MobileSkillGroup({ skill, defaultOpen }: { skill: (typeof skills)[0]; defaultOpen: boolean }) {
   const [open, setOpen] = useState(defaultOpen);
   const Icon = iconMap[skill.icon] ?? Server;
@@ -80,7 +79,6 @@ function MobileSkillGroup({ skill, defaultOpen }: { skill: (typeof skills)[0]; d
   );
 }
 
-/* ─── Desktop tab panel (original) ─── */
 export default function SkillMatrix() {
   const [activeCategory, setActiveCategory] = useState(0);
   const [animated, setAnimated] = useState(false);
@@ -96,7 +94,6 @@ export default function SkillMatrix() {
   return (
     <section ref={ref} className="py-12 md:py-24 px-5">
       <div className="max-w-6xl mx-auto">
-        {/* Section header */}
         <motion.div
           className="mb-7 md:mb-12"
           initial={{ opacity: 0, y: 20 }}
@@ -120,16 +117,13 @@ export default function SkillMatrix() {
           <p className="md:hidden text-sm text-white/30 mt-1">Tap a category to expand</p>
         </motion.div>
 
-        {/* ── MOBILE: accordion ── */}
         <div className="lg:hidden space-y-2">
           {skills.map((skill, i) => (
             <MobileSkillGroup key={skill.category} skill={skill} defaultOpen={i <= 1} />
           ))}
         </div>
 
-        {/* ── DESKTOP: sidebar tabs + bars ── */}
         <div className="hidden lg:grid grid-cols-3 gap-8">
-          {/* Category tabs */}
           <motion.div
             className="space-y-3"
             initial={{ opacity: 0, x: -20 }}
@@ -177,7 +171,6 @@ export default function SkillMatrix() {
             })}
           </motion.div>
 
-          {/* Skill bars */}
           <motion.div
             className="lg:col-span-2 jarvis-panel rounded-xl p-6"
             initial={{ opacity: 0, x: 20 }}
@@ -195,13 +188,13 @@ export default function SkillMatrix() {
               </div>
               <div className="ml-auto text-xs font-mono text-cyan-500/30 tracking-widest">PROFICIENCY ANALYSIS</div>
             </div>
-            <div className="space-y-5">
+            <div className="space-y-4">
               {activeSkills.items.map((item, i) => (
                 <motion.div
                   key={`${activeSkills.category}-${item.name}`}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.4, delay: i * 0.08 }}
+                  transition={{ duration: 0.4, delay: i * 0.06 }}
                 >
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-sm font-mono text-cyan-200/80 tracking-wider">{item.name}</span>
@@ -220,7 +213,7 @@ export default function SkillMatrix() {
                       }}
                       initial={{ width: 0 }}
                       animate={{ width: animated ? `${item.level}%` : 0 }}
-                      transition={{ duration: 1.2, delay: i * 0.1, ease: "easeOut" }}
+                      transition={{ duration: 1.0, delay: i * 0.08, ease: "easeOut" }}
                     />
                   </div>
                 </motion.div>
