@@ -37,14 +37,14 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Harsh Jadav", url: "https://www.harshjadav.com" }],
   creator: "Harsh Jadav",
-  metadataBase: new URL("https://portofio-psi.vercel.app"),
+  metadataBase: new URL("https://harsh-jadav.vercel.app"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://portofio-psi.vercel.app",
+    url: "https://harsh-jadav.vercel.app",
     title: "Harsh Jadav — Software Engineer | Backend, FinTech & AI Systems",
     description:
       "Software Engineer based in Ahmedabad, India specializing in TypeScript, Python, idempotent payment ledgers, edge-serverless platforms, security auditing, and applied AI pipelines.",

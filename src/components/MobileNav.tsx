@@ -1,77 +1,73 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { User, Briefcase, Folder, Code2, Mail } from "lucide-react";
 
 const navItems = [
-  { id: "profile",    label: "PROFILE",  Icon: User,      sectionId: "section-profile" },
-  { id: "experience", label: "WORK",     Icon: Briefcase, sectionId: "section-experience" },
-  { id: "projects",   label: "PROJECTS", Icon: Folder,    sectionId: "section-projects" },
-  { id: "skills",     label: "SKILLS",   Icon: Code2,     sectionId: "section-skills" },
-  { id: "contact",    label: "CONTACT",  Icon: Mail,      sectionId: "section-contact" },
+  { id: "profile", label: "PROFILE", Icon: User },
+  { id: "experience", label: "WORK", Icon: Briefcase },
+  { id: "projects", label: "PROJECTS", Icon: Folder },
+  { id: "skills", label: "SKILLS", Icon: Code2 },
+  { id: "contact", label: "CONTACT", Icon: Mail },
 ];
 
-export default function MobileNav() {
-  const [active, setActive] = useState("profile");
+interface Props {
+  activeSection: string;
+  onNavigate: (key: string) => void;
+}
 
-  useEffect(() => {
-    const observers = navItems.map(({ id, sectionId }) => {
-      const el = document.getElementById(sectionId);
-      if (!el) return null;
-      const obs = new IntersectionObserver(
-        ([entry]) => { if (entry.isIntersecting) setActive(id); },
-        { threshold: 0.25 }
-      );
-      obs.observe(el);
-      return obs;
-    });
-    return () => observers.forEach(o => o?.disconnect());
-  }, []);
-
-  const scrollTo = (sectionId: string) => {
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
-  };
+export default function MobileNav({ activeSection, onNavigate }: Props) {
+  const resolvedActive =
+    activeSection === "overview"
+      ? "profile"
+      : activeSection === "education" || activeSection === "operations"
+      ? "skills"
+      : activeSection === "github"
+      ? "projects"
+      : activeSection;
 
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-50 md:hidden"
+      aria-label="Mobile bottom navigation"
+      className="fixed bottom-0 left-0 right-0 z-40 md:hidden"
       style={{
-        background: "rgba(3,10,14,0.97)",
-        borderTop: "1px solid rgba(0,212,255,0.08)",
-        backdropFilter: "blur(24px)",
-        WebkitBackdropFilter: "blur(24px)",
+        background: "rgba(3,10,14,0.96)",
+        borderTop: "1px solid rgba(0,212,255,0.16)",
+        backdropFilter: "blur(20px)",
+        WebkitBackdropFilter: "blur(20px)",
         paddingBottom: "env(safe-area-inset-bottom, 0px)",
       }}
     >
       <div className="flex items-center justify-around h-16">
-        {navItems.map(({ id, label, Icon, sectionId }) => {
-          const isActive = active === id;
+        {navItems.map(({ id, label, Icon }) => {
+          const isActive = resolvedActive === id;
           return (
             <button
               key={id}
-              onClick={() => scrollTo(sectionId)}
+              type="button"
+              onClick={() => onNavigate(id)}
               aria-label={label}
-              className="flex flex-col items-center justify-center gap-1 flex-1 h-full relative"
+              aria-current={isActive ? "page" : undefined}
+              className="flex flex-col items-center justify-center gap-1 flex-1 h-full relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan-400"
             >
               {isActive && (
                 <div
-                  className="absolute top-0 inset-x-4 h-[1.5px] rounded-full bg-cyan-400"
-                  style={{ opacity: 1, boxShadow: "0 0 8px rgba(0,212,255,0.6)", transition: "opacity 0.15s ease" }}
-                />)}
+                  className="absolute top-0 inset-x-4 h-[2px] rounded-full bg-cyan-400"
+                  style={{ boxShadow: "0 0 8px rgba(0,212,255,0.7)" }}
+                />
+              )}
               <Icon
-                size={20}
+                size={19}
                 style={{
-                  color: isActive ? "#00D4FF" : "rgba(255,255,255,0.22)",
-                  filter: isActive ? "drop-shadow(0 0 8px rgba(0,212,255,0.5))" : "none",
-                  transition: "all 0.2s ease",
+                  color: isActive ? "#00D4FF" : "rgba(226,240,247,0.45)",
+                  filter: isActive ? "drop-shadow(0 0 8px rgba(0,212,255,0.55))" : "none",
+                  transition: "color 0.15s ease",
                 }}
               />
               <span
-                className="text-[9px] font-mono tracking-widest"
+                className="text-[10px] font-mono tracking-wider"
                 style={{
-                  color: isActive ? "#00D4FF" : "rgba(255,255,255,0.28)",
+                  color: isActive ? "#00D4FF" : "rgba(226,240,247,0.5)",
                   fontWeight: isActive ? 600 : 400,
-                  transition: "color 0.2s ease",
                 }}
               >
                 {label}

@@ -1,29 +1,21 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
 
 export default function HUDBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    // Skip canvas animation entirely on mobile — too expensive
-    if (window.innerWidth < 1024) return;
-
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-    resize();
-    window.addEventListener("resize", resize);
-
-    // Fewer particles on desktop too (40 → was 60)
-    const particles: {
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let animId: number | null = null;
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let particles: {
       x: number;
       y: number;
       vx: number;
@@ -32,156 +24,172 @@ export default function HUDBackground() {
       alpha: number;
     }[] = [];
 
-    for (let i = 0; i < 40; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
+    const createParticles = (w: number, h: number) =>
+      Array.from({ length: 36 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
         vx: (Math.random() - 0.5) * 0.25,
         vy: (Math.random() - 0.5) * 0.25,
-        size: Math.random() * 1.5 + 0.5,
-        alpha: Math.random() * 0.4 + 0.08,
-      });
-    }
+        size: Math.random() * 1.4 + 0.6,
+        alpha: Math.random() * 0.35 + 0.12,
+      }));
 
-    let animId: number;
+    const configureCanvas = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (particles.length === 0) {
+        particles = createParticles(width, height);
+      }
+    };
+
     let lastTime = 0;
-    const FPS = 30; // cap to 30fps — halves GPU load
-    const interval = 1000 / FPS;
+    const interval = 1000 / 30;
+    const maxDistSq = 100 * 100;
 
     const draw = (timestamp: number) => {
+      if (width < 1024 || motionQuery.matches) {
+        animId = null;
+        return;
+      }
+
       animId = requestAnimationFrame(draw);
       if (timestamp - lastTime < interval) return;
       lastTime = timestamp;
 
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.clearRect(0, 0, width, height);
 
-      particles.forEach((p) => {
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
 
-        if (p.x < 0) p.x = canvas.width;
-        if (p.x > canvas.width) p.x = 0;
-        if (p.y < 0) p.y = canvas.height;
-        if (p.y > canvas.height) p.y = 0;
+        if (p.x < 0) p.x = width;
+        if (p.x > width) p.x = 0;
+        if (p.y < 0) p.y = height;
+        if (p.y > height) p.y = 0;
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(0, 212, 255, ${p.alpha})`;
         ctx.fill();
-      });
+      }
 
-      // Connection lines — reduced distance threshold
-      particles.forEach((a, i) => {
-        particles.slice(i + 1).forEach((b) => {
+      for (let i = 0; i < particles.length; i++) {
+        const a = particles[i];
+        for (let j = i + 1; j < particles.length; j++) {
+          const b = particles[j];
           const dx = a.x - b.x;
           const dy = a.y - b.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 100) {
+          const distSq = dx * dx + dy * dy;
+          if (distSq < maxDistSq) {
+            const dist = Math.sqrt(distSq);
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(0, 212, 255, ${0.05 * (1 - dist / 100)})`;
-            ctx.lineWidth = 0.5;
+            ctx.strokeStyle = `rgba(0, 212, 255, ${0.06 * (1 - dist / 100)})`;
+            ctx.lineWidth = 0.6;
             ctx.stroke();
           }
-        });
-      });
+        }
+      }
     };
 
-    animId = requestAnimationFrame(draw);
+    const syncLoop = () => {
+      configureCanvas();
+      if (width >= 1024 && !motionQuery.matches) {
+        if (animId === null) {
+          animId = requestAnimationFrame(draw);
+        }
+      } else {
+        if (animId !== null) {
+          cancelAnimationFrame(animId);
+          animId = null;
+        }
+        ctx.clearRect(0, 0, width, height);
+      }
+    };
+
+    syncLoop();
+    window.addEventListener("resize", syncLoop);
+    motionQuery.addEventListener("change", syncLoop);
 
     return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener("resize", resize);
+      if (animId !== null) cancelAnimationFrame(animId);
+      window.removeEventListener("resize", syncLoop);
+      motionQuery.removeEventListener("change", syncLoop);
     };
   }, []);
 
   return (
     <>
-      {/* Particle canvas — desktop only */}
       <canvas
         ref={canvasRef}
         className="fixed inset-0 pointer-events-none z-0 hidden lg:block"
-        style={{ opacity: 0.6 }}
+        style={{ opacity: 0.65 }}
+        aria-hidden="true"
       />
 
-      {/* Grid background (animated) */}
-      <div className="fixed inset-0 pointer-events-none z-0 hud-grid" />
+      <div className="fixed inset-0 pointer-events-none z-0 hud-grid" aria-hidden="true" />
 
-      {/* Radial vignette — always, cheap */}
       <div
         className="fixed inset-0 pointer-events-none z-0"
         style={{
           background:
-            "radial-gradient(ellipse at center, transparent 40%, rgba(3, 10, 14, 0.8) 100%)",
+            "radial-gradient(ellipse at center, transparent 42%, rgba(3, 10, 14, 0.82) 100%)",
         }}
+        aria-hidden="true"
       />
 
-      {/* Top glow bar — always, 1px element */}
       <div
-        className="fixed top-0 left-0 right-0 h-px pointer-events-none z-10"
+        className="fixed top-0 left-0 right-0 h-px pointer-events-none z-20"
         style={{
           background:
-            "linear-gradient(90deg, transparent, rgba(0,212,255,0.5) 30%, rgba(0,212,255,0.8) 50%, rgba(0,212,255,0.5) 70%, transparent)",
-          boxShadow: "0 0 20px rgba(0, 212, 255, 0.3)",
+            "linear-gradient(90deg, transparent, rgba(0,212,255,0.5) 30%, rgba(0,212,255,0.85) 50%, rgba(0,212,255,0.5) 70%, transparent)",
+          boxShadow: "0 0 18px rgba(0, 212, 255, 0.25)",
         }}
+        aria-hidden="true"
       />
 
-      {/* Scan line — desktop only (continuous animation) */}
-      <div className="scan-line hidden lg:block" />
+      <div className="scan-line hidden lg:block" aria-hidden="true" />
 
-      {/* Corner HUD elements */}
-      <motion.div
-        className="fixed top-20 left-4 pointer-events-none z-10"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.5, duration: 1 }}
-      >
-        <div className="corner-tl w-8 h-8 absolute top-0 left-0" />
-        <div className="font-mono text-xs text-cyan-500/30 mt-10 ml-1 tracking-widest">
+      <div className="hidden xl:block fixed top-20 left-5 pointer-events-none z-10" aria-hidden="true">
+        <div className="corner-tl w-6 h-6 absolute top-0 left-0 opacity-70" />
+        <div className="font-mono text-[11px] text-cyan-400/45 mt-8 ml-1 tracking-widest">
           <div>SYS.ONLINE</div>
-          <div className="mt-0.5">NODE.ALPHA</div>
+          <div className="mt-0.5">NODE.AHMEDABAD</div>
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div
-        className="fixed top-20 right-4 pointer-events-none z-10"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.5, duration: 1 }}
-      >
-        <div className="corner-tr w-8 h-8 absolute top-0 right-0" />
-        <div className="font-mono text-xs text-cyan-500/30 mt-10 mr-1 text-right tracking-widest">
-          <div>JARVIS v4.2</div>
-          <div className="mt-0.5">SECURE</div>
+      <div className="hidden xl:block fixed top-20 right-5 pointer-events-none z-10" aria-hidden="true">
+        <div className="corner-tr w-6 h-6 absolute top-0 right-0 opacity-70" />
+        <div className="font-mono text-[11px] text-cyan-400/45 mt-8 mr-1 text-right tracking-widest">
+          <div>HARSH.OS v2.0</div>
+          <div className="mt-0.5">SECURE LINK</div>
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div
-        className="fixed bottom-20 left-4 pointer-events-none z-10"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.5, duration: 1 }}
-      >
-        <div className="corner-bl w-8 h-8 absolute bottom-0 left-0" />
-        <div className="font-mono text-xs text-cyan-500/30 mb-10 ml-1 tracking-widest">
-          <div>LOCATION: INDIA</div>
-          <div className="mt-0.5">STATUS: AVAILABLE FOR HIRE</div>
+      <div className="hidden xl:block fixed bottom-6 left-5 pointer-events-none z-10" aria-hidden="true">
+        <div className="corner-bl w-6 h-6 absolute bottom-0 left-0 opacity-70" />
+        <div className="font-mono text-[11px] text-cyan-400/45 mb-8 ml-1 tracking-widest">
+          <div>GUJARAT · INDIA</div>
+          <div className="mt-0.5 text-green-400/60">AVAILABLE FOR WORK</div>
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div
-        className="fixed bottom-20 right-4 pointer-events-none z-10"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.5, duration: 1 }}
-      >
-        <div className="corner-br w-8 h-8 absolute bottom-0 right-0" />
-        <div className="font-mono text-xs text-cyan-500/30 mb-10 mr-1 text-right tracking-widest">
-          <div>GUJARAT.IN</div>
-          <div className="mt-0.5">AVAILABLE</div>
+      <div className="hidden xl:block fixed bottom-6 right-5 pointer-events-none z-10" aria-hidden="true">
+        <div className="corner-br w-6 h-6 absolute bottom-0 right-0 opacity-70" />
+        <div className="font-mono text-[11px] text-cyan-400/45 mb-8 mr-1 text-right tracking-widest">
+          <div>UTC+05:30</div>
+          <div className="mt-0.5">PRESS ⌘K</div>
         </div>
-      </motion.div>
+      </div>
     </>
   );
 }

@@ -1,6 +1,8 @@
 "use client";
 
+import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { Search, Terminal } from "lucide-react";
 import HUDBackground from "./HUDBackground";
 import HeroProfile from "./sections/HeroProfile";
 import SystemOverview from "./sections/SystemOverview";
@@ -14,7 +16,6 @@ import ContactTerminal from "./sections/ContactTerminal";
 import CommandPalette from "./CommandPalette";
 import MobileNav from "./MobileNav";
 
-/** Subtle hairline divider — mobile only, creates section flow */
 function SectionDivider() {
   return <div className="section-divider lg:hidden" aria-hidden="true" />;
 }
@@ -31,124 +32,242 @@ const sections: Record<string, string> = {
   contact: "section-contact",
 };
 
-export default function MainDashboard() {
-  const scrollTo = (sectionId: string) => {
-    const id = sections[sectionId];
+const desktopNavItems = [
+  { label: "PROFILE", key: "profile" },
+  { label: "EXPERIENCE", key: "experience" },
+  { label: "PROJECTS", key: "projects" },
+  { label: "SKILLS", key: "skills" },
+  { label: "OPERATIONS", key: "operations" },
+  { label: "GITHUB", key: "github" },
+  { label: "CONTACT", key: "contact" },
+];
+
+interface Props {
+  onReplayBoot?: () => void;
+}
+
+export default function MainDashboard({ onReplayBoot }: Props) {
+  const [commandOpen, setCommandOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("profile");
+
+  useEffect(() => {
+    const observers: IntersectionObserver[] = [];
+
+    Object.entries(sections).forEach(([key, domId]) => {
+      const el = document.getElementById(domId);
+      if (!el) return;
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setActiveSection(key);
+          }
+        },
+        { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+      );
+      observer.observe(el);
+      observers.push(observer);
+    });
+
+    return () => observers.forEach((obs) => obs.disconnect());
+  }, []);
+
+  const scrollTo = useCallback((sectionKey: string) => {
+    const id = sections[sectionKey];
     if (id) {
       document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     }
-  };
+  }, []);
 
   return (
     <motion.div
       className="relative min-h-screen"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
+      transition={{ duration: 0.35, ease: "easeOut" }}
     >
       <HUDBackground />
 
-      {/* Nav bar */}
-      <motion.nav
-        className="fixed top-0 left-0 right-0 z-30 hidden md:flex items-center justify-between px-6 py-3"
+      <header
+        className="fixed top-0 left-0 right-0 z-30 md:hidden flex items-center justify-between px-4 py-2.5"
         style={{
-          background: "linear-gradient(180deg, rgba(3,10,14,0.97) 0%, rgba(3,10,14,0) 100%)",
-          borderBottom: "1px solid rgba(0,212,255,0.06)",
+          background: "rgba(3, 10, 14, 0.9)",
+          backdropFilter: "blur(16px)",
+          WebkitBackdropFilter: "blur(16px)",
+          borderBottom: "1px solid rgba(0, 212, 255, 0.14)",
+          paddingTop: "calc(env(safe-area-inset-top, 0px) + 10px)",
         }}
-        initial={{ y: -20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.7, delay: 0.2 }}
       >
-        {/* Logo */}
-        <div className="flex items-center gap-2.5">
+        <button
+          type="button"
+          onClick={() => scrollTo("profile")}
+          className="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded"
+        >
           <div
-            className="w-7 h-7 rounded flex items-center justify-center font-mono text-xs font-bold text-cyan-400"
+            className="w-7 h-7 rounded flex items-center justify-center font-mono text-xs font-bold text-cyan-300"
             style={{
-              background: "rgba(0,212,255,0.1)",
-              border: "1px solid rgba(0,212,255,0.28)",
+              background: "rgba(0,212,255,0.12)",
+              border: "1px solid rgba(0,212,255,0.35)",
             }}
           >
             H
           </div>
-          <span className="font-mono text-sm text-cyan-400/60 tracking-widest hidden sm:block">
+          <span className="font-mono text-xs text-cyan-300/85 tracking-[0.2em]">HARSH.OS</span>
+        </button>
+
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-green-500/10 border border-green-500/25">
+            <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
+            <span className="text-[10px] font-mono text-green-400 tracking-wider">ONLINE</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setCommandOpen(true)}
+            aria-label="Open command palette"
+            className="p-2 rounded-lg text-cyan-300/80 hover:text-cyan-200 hover:bg-cyan-500/10 border border-cyan-500/20 transition-colors"
+          >
+            <Search size={15} />
+          </button>
+        </div>
+      </header>
+
+      <nav
+        aria-label="Primary navigation"
+        className="fixed top-0 left-0 right-0 z-30 hidden md:flex items-center justify-between px-6 py-3"
+        style={{
+          background: "rgba(3, 10, 14, 0.86)",
+          backdropFilter: "blur(14px)",
+          WebkitBackdropFilter: "blur(14px)",
+          borderBottom: "1px solid rgba(0, 212, 255, 0.14)",
+        }}
+      >
+        <button
+          type="button"
+          onClick={() => scrollTo("profile")}
+          className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded"
+        >
+          <div
+            className="w-7 h-7 rounded flex items-center justify-center font-mono text-xs font-bold text-cyan-300"
+            style={{
+              background: "rgba(0,212,255,0.12)",
+              border: "1px solid rgba(0,212,255,0.35)",
+            }}
+          >
+            H
+          </div>
+          <span className="font-mono text-sm text-cyan-300/85 tracking-widest hidden lg:block">
             HARSH.OS
           </span>
+        </button>
+
+        <div className="flex items-center gap-1">
+          {desktopNavItems.map((item) => {
+            const isActive =
+              activeSection === item.key ||
+              (item.key === "profile" && activeSection === "overview") ||
+              (item.key === "skills" && activeSection === "education");
+            return (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => scrollTo(item.key)}
+                aria-current={isActive ? "page" : undefined}
+                className={`relative px-2 lg:px-3 py-1.5 rounded-md font-mono text-[11px] lg:text-xs tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 ${
+                  isActive
+                    ? "text-cyan-300 bg-cyan-500/12"
+                    : "text-slate-400 hover:text-cyan-300 hover:bg-cyan-500/8"
+                }`}
+              >
+                {item.label}
+                {isActive && (
+                  <motion.div
+                    layoutId="desktop-nav-active"
+                    className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-cyan-400"
+                    style={{ boxShadow: "0 0 8px rgba(0,212,255,0.7)" }}
+                    transition={{ type: "spring", stiffness: 450, damping: 35 }}
+                  />
+                )}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Nav links */}
-        <div className="hidden md:flex items-center gap-0.5">
-          {[
-            { label: "PROFILE", key: "profile" },
-            { label: "EXPERIENCE", key: "experience" },
-            { label: "PROJECTS", key: "projects" },
-            { label: "SKILLS", key: "skills" },
-            { label: "GITHUB", key: "github" },
-            { label: "CONTACT", key: "contact" },
-          ].map((item) => (
-            <button
-              key={item.key}
-              onClick={() => scrollTo(item.key)}
-              className="px-3 py-1.5 rounded font-mono text-xs text-cyan-500/35 hover:text-cyan-400 hover:bg-cyan-500/5 transition-all tracking-widest"
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setCommandOpen(true)}
+            className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg font-mono text-xs text-cyan-300/85 hover:text-cyan-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            style={{
+              background: "rgba(0,212,255,0.08)",
+              border: "1px solid rgba(0,212,255,0.22)",
+            }}
+          >
+            <Terminal size={12} />
+            <span className="hidden lg:inline">CMD</span>
+            <kbd
+              className="px-1.5 py-0.5 rounded text-[10px] text-cyan-300"
+              style={{
+                background: "rgba(0,212,255,0.12)",
+                border: "1px solid rgba(0,212,255,0.25)",
+              }}
             >
-              {item.label}
-            </button>
-          ))}
-        </div>
+              ⌘K
+            </kbd>
+          </button>
 
-        {/* Online indicator */}
-        <div className="flex items-center gap-2">
-          <motion.div
-            className="w-1.5 h-1.5 rounded-full bg-green-400"
-            animate={{ opacity: [1, 0.3, 1] }}
-            transition={{ duration: 2, repeat: Infinity }}
-          />
-          <span className="text-xs font-mono text-green-400/55 tracking-widest hidden sm:block">
-            ONLINE
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+            <span className="text-xs font-mono text-green-400/85 tracking-widest hidden lg:block">
+              ONLINE
+            </span>
+          </div>
         </div>
-      </motion.nav>
+      </nav>
 
-      {/* Main content */}
-      <main className="relative z-10 pb-20 md:pb-0">
-        <div id="section-profile">
-          <HeroProfile />
+      <main className="relative z-10 pb-24 md:pb-12">
+        <div id="section-profile" className="scroll-mt-14 md:scroll-mt-16">
+          <HeroProfile onNavigate={scrollTo} />
         </div>
         <SectionDivider />
-        <div id="section-overview">
+        <div id="section-overview" className="scroll-mt-16 md:scroll-mt-20">
           <SystemOverview />
         </div>
-        <div id="section-experience">
+        <div id="section-experience" className="scroll-mt-16 md:scroll-mt-20">
           <ExperienceDatabase />
         </div>
         <SectionDivider />
-        <div id="section-projects">
+        <div id="section-projects" className="scroll-mt-16 md:scroll-mt-20">
           <ProjectArchive />
         </div>
         <SectionDivider />
-        <div id="section-skills">
+        <div id="section-skills" className="scroll-mt-16 md:scroll-mt-20">
           <SkillMatrix />
         </div>
         <SectionDivider />
-        <div id="section-education">
+        <div id="section-education" className="scroll-mt-16 md:scroll-mt-20">
           <Education />
         </div>
-        <div id="section-operations">
+        <SectionDivider />
+        <div id="section-operations" className="scroll-mt-16 md:scroll-mt-20">
           <CurrentOperations />
         </div>
-        <div id="section-github">
+        <SectionDivider />
+        <div id="section-github" className="scroll-mt-16 md:scroll-mt-20">
           <GitHubStats />
         </div>
         <SectionDivider />
-        <div id="section-contact">
+        <div id="section-contact" className="scroll-mt-16 md:scroll-mt-20">
           <ContactTerminal />
         </div>
       </main>
 
-      {/* Command palette */}
-      <CommandPalette onNavigate={scrollTo} />
+      <CommandPalette
+        open={commandOpen}
+        onOpenChange={setCommandOpen}
+        onNavigate={scrollTo}
+        onReplayBoot={onReplayBoot}
+      />
 
-      {/* Mobile bottom navigation */}
-      <MobileNav />
+      <MobileNav activeSection={activeSection} onNavigate={scrollTo} />
     </motion.div>
   );
 }

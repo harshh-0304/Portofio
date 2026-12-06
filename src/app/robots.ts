@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://portofio-psi.vercel.app/sitemap.xml",
+    sitemap: "https://harsh-jadav.vercel.app/sitemap.xml",
   };
 }

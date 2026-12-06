@@ -6,37 +6,55 @@ import {
   Briefcase,
   X,
   ChevronRight,
+  ChevronLeft,
   CheckCircle,
   Code2,
   ExternalLink,
   Calendar,
 } from "lucide-react";
 import { experiences } from "@/lib/data";
+import { useModalNavigation } from "@/lib/useModalNavigation";
 
 const badgeStyle: Record<string, { text: string; border: string; bg: string }> = {
-  INTERNSHIP: { text: "text-cyan-400", border: "border-cyan-400/30", bg: "bg-cyan-400/5" },
-  CONTRACT: { text: "text-violet-400", border: "border-violet-400/30", bg: "bg-violet-400/5" },
-  "AI ENGINEERING": { text: "text-amber-400", border: "border-amber-400/30", bg: "bg-amber-400/5" },
-  BACKEND: { text: "text-emerald-400", border: "border-emerald-400/30", bg: "bg-emerald-400/5" },
-  "FULL-STACK": { text: "text-green-400", border: "border-green-400/30", bg: "bg-green-400/5" },
+  INTERNSHIP: { text: "text-cyan-300", border: "border-cyan-400/35", bg: "bg-cyan-400/10" },
+  CONTRACT: { text: "text-violet-300", border: "border-violet-400/35", bg: "bg-violet-400/10" },
+  "AI ENGINEERING": { text: "text-amber-300", border: "border-amber-400/35", bg: "bg-amber-400/10" },
+  BACKEND: { text: "text-emerald-300", border: "border-emerald-400/35", bg: "bg-emerald-400/10" },
+  "FULL-STACK": { text: "text-green-300", border: "border-green-400/35", bg: "bg-green-400/10" },
 };
 
 export default function ExperienceDatabase() {
-  const [selected, setSelected] = useState<(typeof experiences)[0] | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const { closeButtonRef, triggerRef } = useModalNavigation(
+    selectedIndex,
+    experiences.length,
+    setSelectedIndex
+  );
+
+  const selected = selectedIndex !== null ? experiences[selectedIndex] : null;
+
+  const openModal = (index: number, el: HTMLElement | null) => {
+    triggerRef.current = el;
+    setSelectedIndex(index);
+  };
+
+  const closeModal = () => setSelectedIndex(null);
 
   return (
-    <section className="py-12 md:py-24 px-5">
+    <section className="py-12 md:py-20 px-5">
       <div className="max-w-5xl mx-auto">
         <motion.div
-          className="mb-8 md:mb-14"
-          initial={{ opacity: 0, y: 20 }}
+          className="mb-8 md:mb-12"
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.35 }}
         >
-          <div className="hidden md:flex items-center gap-3 mb-3">
-            <div className="h-px flex-1 max-w-[60px] bg-gradient-to-r from-transparent to-cyan-500/50" />
-            <span className="text-xs font-mono text-cyan-500/50 tracking-[0.3em]">SECTION 02</span>
+          <div className="hidden md:flex items-center gap-3 mb-2.5">
+            <div className="h-px flex-1 max-w-[60px] bg-gradient-to-r from-transparent to-cyan-400/60" />
+            <span className="text-xs font-mono text-cyan-400/75 tracking-[0.28em]">
+              SECTION 02
+            </span>
             <div className="h-px flex-1 bg-cyan-500/20" />
           </div>
           <p className="mobile-section-label md:hidden mb-2">Work Experience</p>
@@ -44,18 +62,21 @@ export default function ExperienceDatabase() {
             <span className="md:hidden">Experience</span>
             <span className="hidden md:inline">EXPERIENCE</span>
           </h2>
-          <p className="hidden md:block text-cyan-500/40 font-mono text-sm mt-2 tracking-widest">
-            WORK HISTORY — CLICK ANY ENTRY FOR FULL DETAILS
+          <p className="hidden md:block text-slate-400 font-mono text-xs md:text-sm mt-1.5 tracking-widest">
+            WORK HISTORY — SELECT ANY ROLE FOR ARCHITECTURE &amp; IMPACT DETAILS
           </p>
         </motion.div>
 
         <div className="relative">
           <div
             className="absolute left-[15px] md:left-[19px] top-0 bottom-0 w-px"
-            style={{ background: "linear-gradient(180deg, rgba(0,212,255,0.3) 0%, rgba(0,212,255,0.03) 100%)" }}
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(0,212,255,0.4) 0%, rgba(0,212,255,0.06) 100%)",
+            }}
           />
 
-          <div className="space-y-4 md:space-y-6">
+          <div className="space-y-4 md:space-y-5">
             {experiences.map((exp, i) => {
               const bs = badgeStyle[exp.badge] ?? badgeStyle.INTERNSHIP;
               const isActive = exp.status === "ACTIVE";
@@ -63,43 +84,51 @@ export default function ExperienceDatabase() {
               return (
                 <motion.div
                   key={exp.id}
-                  initial={{ opacity: 0, x: -16 }}
+                  initial={{ opacity: 0, x: -12 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: i * 0.08 }}
+                  transition={{ duration: 0.28, delay: i * 0.04 }}
                   className="relative pl-10 md:pl-14"
                 >
                   <div className="absolute left-0 top-4 flex items-center justify-center">
                     <div
                       className="w-7 h-7 md:w-9 md:h-9 rounded-full flex items-center justify-center"
                       style={{
-                        background: isActive ? "rgba(0,255,136,0.08)" : "rgba(0,212,255,0.06)",
-                        border: isActive ? "1px solid rgba(0,255,136,0.3)" : "1px solid rgba(0,212,255,0.18)",
+                        background: isActive ? "rgba(0,255,136,0.12)" : "rgba(0,212,255,0.08)",
+                        border: isActive
+                          ? "1px solid rgba(0,255,136,0.4)"
+                          : "1px solid rgba(0,212,255,0.25)",
                       }}
                     >
                       <Briefcase
-                        size={12}
-                        className={isActive ? "text-green-400" : "text-cyan-500/50"}
+                        size={13}
+                        className={isActive ? "text-green-400" : "text-cyan-300"}
                       />
                     </div>
                   </div>
 
-                  <motion.div
-                    onClick={() => setSelected(exp)}
-                    className="jarvis-panel rounded-xl p-4 md:p-5 cursor-pointer group relative overflow-hidden"
-                    style={{
-                      borderLeft: isActive ? "2px solid rgba(0,255,136,0.35)" : undefined,
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={(e) => openModal(i, e.currentTarget)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        openModal(i, e.currentTarget);
+                      }
                     }}
-                    whileHover={{ y: -1 }}
-                    transition={{ duration: 0.2 }}
+                    className="jarvis-panel hud-card rounded-xl p-4 md:p-5 cursor-pointer group relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                    style={{
+                      borderLeft: isActive ? "3px solid rgba(0,255,136,0.65)" : undefined,
+                    }}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex-1 min-w-0">
                         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mb-1">
-                          <h3 className="text-sm md:text-base font-bold font-mono text-white/90 group-hover:text-cyan-300 transition-colors">
+                          <h3 className="text-sm md:text-base font-bold font-mono text-white group-hover:text-cyan-300 transition-colors">
                             {exp.title}
                           </h3>
-                          <span className="text-xs font-mono text-white/40">
+                          <span className="text-xs font-mono text-cyan-200/75">
                             · {exp.company}
                           </span>
                           {exp.url && (
@@ -108,39 +137,42 @@ export default function ExperienceDatabase() {
                               target="_blank"
                               rel="noopener noreferrer"
                               onClick={(e) => e.stopPropagation()}
-                              className="text-cyan-500/30 hover:text-cyan-400/70 transition-colors"
+                              aria-label={`Visit ${exp.company}`}
+                              className="text-cyan-400/70 hover:text-cyan-300 transition-colors"
                             >
-                              <ExternalLink size={10} />
+                              <ExternalLink size={11} />
                             </a>
                           )}
                         </div>
 
-                        <div className="flex items-center gap-2 text-[11px] font-mono text-white/30 mb-2.5">
-                          <Calendar size={9} />
-                          {exp.period} · {exp.type}
+                        <div className="flex items-center gap-2 text-xs font-mono text-slate-400 mb-2.5">
+                          <Calendar size={11} className="text-cyan-400/70" />
+                          <span>
+                            {exp.period} · {exp.type}
+                          </span>
                         </div>
 
-                        <p className="text-xs md:text-xs text-white/50 leading-relaxed mb-3">
+                        <p className="text-xs md:text-sm text-slate-300 leading-relaxed mb-3">
                           {exp.summary}
                         </p>
 
                         <div className="flex flex-wrap gap-1.5">
-                          {exp.stack.slice(0, 4).map((tech) => (
+                          {exp.stack.slice(0, 5).map((tech) => (
                             <span
                               key={tech}
-                              className="text-[10px] font-mono px-2 py-0.5 rounded"
+                              className="text-[11px] font-mono px-2 py-0.5 rounded"
                               style={{
-                                background: "rgba(0,212,255,0.05)",
-                                border: "1px solid rgba(0,212,255,0.12)",
-                                color: "rgba(0,212,255,0.6)",
+                                background: "rgba(0,212,255,0.07)",
+                                border: "1px solid rgba(0,212,255,0.18)",
+                                color: "#8eeaff",
                               }}
                             >
                               {tech}
                             </span>
                           ))}
-                          {exp.stack.length > 4 && (
-                            <span className="text-[10px] font-mono text-white/25">
-                              +{exp.stack.length - 4}
+                          {exp.stack.length > 5 && (
+                            <span className="text-[11px] font-mono text-cyan-300/65 px-1 py-0.5">
+                              +{exp.stack.length - 5} more
                             </span>
                           )}
                         </div>
@@ -153,23 +185,26 @@ export default function ExperienceDatabase() {
                           {exp.badge}
                         </span>
                         <span
-                          className={`text-[10px] font-mono flex items-center gap-1 ${
-                            isActive ? "text-green-400" : "text-white/30"
+                          className={`text-[10px] font-mono flex items-center gap-1.5 ${
+                            isActive ? "text-green-400" : "text-slate-400"
                           }`}
                         >
                           <span
-                            className="w-1 h-1 rounded-full inline-block"
-                            style={{ background: isActive ? "#00FF88" : "rgba(255,255,255,0.3)" }}
+                            className="w-1.5 h-1.5 rounded-full inline-block"
+                            style={{ background: isActive ? "#00FF88" : "rgba(148,163,184,0.6)" }}
                           />
                           {exp.status}
                         </span>
-                        <ChevronRight
-                          size={12}
-                          className="text-white/20 group-hover:text-cyan-400/60 transition-colors mt-1"
-                        />
+                        <span className="text-[10px] font-mono text-cyan-300/60 group-hover:text-cyan-300 flex items-center gap-0.5 mt-1 transition-colors">
+                          DETAILS
+                          <ChevronRight
+                            size={12}
+                            className="group-hover:translate-x-0.5 transition-transform"
+                          />
+                        </span>
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 </motion.div>
               );
             })}
@@ -178,66 +213,103 @@ export default function ExperienceDatabase() {
       </div>
 
       <AnimatePresence>
-        {selected && (
+        {selected && selectedIndex !== null && (
           <motion.div
             className="fixed inset-0 z-50 flex items-end md:items-center justify-center p-0 md:p-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
           >
-            <motion.div
-              className="absolute inset-0 cmd-overlay"
-              onClick={() => setSelected(null)}
-            />
+            <div className="absolute inset-0 cmd-overlay" onClick={closeModal} />
 
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="exp-modal-title"
               className="relative w-full max-w-2xl max-h-[90vh] md:max-h-[85vh] overflow-y-auto rounded-t-2xl md:rounded-xl"
               style={{
-                background: "linear-gradient(135deg, rgba(0,20,40,0.98) 0%, rgba(3,10,14,0.98) 100%)",
-                border: "1px solid rgba(0,212,255,0.25)",
-                boxShadow: "0 0 60px rgba(0,212,255,0.08)",
+                background:
+                  "linear-gradient(135deg, rgba(0,22,42,0.98) 0%, rgba(3,10,14,0.98) 100%)",
+                border: "1px solid rgba(0,212,255,0.3)",
+                boxShadow: "0 0 60px rgba(0,212,255,0.12)",
               }}
-              initial={{ scale: 0.92, y: 16, opacity: 0 }}
+              initial={{ scale: 0.95, y: 12, opacity: 0 }}
               animate={{ scale: 1, y: 0, opacity: 1 }}
-              exit={{ scale: 0.92, y: 16, opacity: 0 }}
-              transition={{ type: "spring", damping: 22, stiffness: 320 }}
+              exit={{ scale: 0.95, y: 12, opacity: 0 }}
+              transition={{ duration: 0.18, ease: "easeOut" }}
             >
               <div
-                className="absolute top-0 left-0 right-0 h-px"
+                className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 backdrop-blur-md"
                 style={{
-                  background: "linear-gradient(90deg, transparent, rgba(0,212,255,0.6) 50%, transparent)",
+                  background: "rgba(3,12,20,0.9)",
+                  borderBottom: "1px solid rgba(0,212,255,0.15)",
                 }}
-              />
-
-              <div className="p-7">
-                <div className="flex items-start justify-between mb-6">
-                  <div>
-                    <div className="text-xs font-mono text-cyan-500/40 tracking-[0.3em] mb-2">
-                      {selected.type}
-                    </div>
-                    <h3 className="text-2xl font-bold font-mono neon-cyan mb-0.5">
-                      {selected.title}
-                    </h3>
-                    <div className="flex items-center gap-2 font-mono text-cyan-400/65 text-base">
-                      {selected.company}
-                      {selected.url && (
-                        <a
-                          href={selected.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-cyan-500/40 hover:text-cyan-400 transition-colors"
-                        >
-                          <ExternalLink size={13} />
-                        </a>
-                      )}
-                    </div>
-                  </div>
+              >
+                <div className="flex items-center gap-2 text-xs font-mono text-cyan-300/75">
+                  <span>{selected.code}</span>
+                  <span className="text-slate-500">·</span>
+                  <span>
+                    {selectedIndex + 1} / {experiences.length}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5">
                   <button
-                    onClick={() => setSelected(null)}
-                    className="p-2 rounded-lg hover:bg-cyan-500/10 text-cyan-500/50 hover:text-cyan-400 transition-all"
+                    type="button"
+                    onClick={() =>
+                      setSelectedIndex(
+                        (selectedIndex - 1 + experiences.length) % experiences.length
+                      )
+                    }
+                    aria-label="Previous experience"
+                    className="p-1.5 rounded-lg border border-cyan-500/20 text-cyan-300/80 hover:text-cyan-200 hover:bg-cyan-500/10 transition-colors"
                   >
-                    <X size={18} />
+                    <ChevronLeft size={16} />
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedIndex((selectedIndex + 1) % experiences.length)}
+                    aria-label="Next experience"
+                    className="p-1.5 rounded-lg border border-cyan-500/20 text-cyan-300/80 hover:text-cyan-200 hover:bg-cyan-500/10 transition-colors"
+                  >
+                    <ChevronRight size={16} />
+                  </button>
+                  <button
+                    ref={closeButtonRef}
+                    type="button"
+                    onClick={closeModal}
+                    aria-label="Close modal"
+                    className="p-1.5 rounded-lg border border-cyan-500/20 text-cyan-300/80 hover:text-cyan-200 hover:bg-cyan-500/10 transition-colors ml-1"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+              </div>
+
+              <div className="p-6 md:p-7">
+                <div className="mb-6">
+                  <div className="text-xs font-mono text-cyan-400/70 tracking-[0.25em] mb-1.5">
+                    {selected.type}
+                  </div>
+                  <h3
+                    id="exp-modal-title"
+                    className="text-2xl font-bold font-mono neon-cyan mb-1"
+                  >
+                    {selected.title}
+                  </h3>
+                  <div className="flex items-center gap-2 font-mono text-cyan-200/85 text-base">
+                    {selected.company}
+                    {selected.url && (
+                      <a
+                        href={selected.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-cyan-400/70 hover:text-cyan-300 transition-colors"
+                      >
+                        <ExternalLink size={13} />
+                      </a>
+                    )}
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-3 gap-3 mb-6">
@@ -247,65 +319,62 @@ export default function ExperienceDatabase() {
                     { label: "STATUS", value: selected.status },
                   ].map((m) => (
                     <div key={m.label} className="jarvis-panel rounded-lg p-3 text-center">
-                      <div className="text-xs font-mono text-cyan-500/35 tracking-wider mb-1">{m.label}</div>
-                      <div className="text-sm font-mono text-cyan-300 font-bold">{m.value}</div>
+                      <div className="text-[11px] font-mono text-cyan-400/65 tracking-wider mb-1">
+                        {m.label}
+                      </div>
+                      <div className="text-xs md:text-sm font-mono text-cyan-200 font-bold">
+                        {m.value}
+                      </div>
                     </div>
                   ))}
                 </div>
 
                 <div className="mb-6">
-                  <div className="flex items-center gap-2 mb-3 text-xs font-mono text-cyan-500/45 tracking-widest">
-                    <Code2 size={11} />
-                    RESPONSIBILITIES
+                  <div className="flex items-center gap-2 mb-3 text-xs font-mono text-cyan-400/75 tracking-widest">
+                    <Code2 size={12} />
+                    KEY WORK &amp; ARCHITECTURE
                   </div>
-                  <div className="space-y-2">
+                  <div className="space-y-2.5">
                     {selected.responsibilities.map((r, i) => (
-                      <motion.div
+                      <div
                         key={i}
-                        initial={{ opacity: 0, x: -8 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: i * 0.06 }}
-                        className="flex items-start gap-3 text-sm text-cyan-100/65"
+                        className="flex items-start gap-2.5 text-sm text-slate-200 leading-relaxed"
                       >
-                        <ChevronRight size={13} className="text-cyan-500/40 mt-0.5 shrink-0" />
-                        {r}
-                      </motion.div>
+                        <ChevronRight size={14} className="text-cyan-400 mt-1 shrink-0" />
+                        <span>{r}</span>
+                      </div>
                     ))}
                   </div>
                 </div>
 
                 <div className="mb-6">
-                  <div className="flex items-center gap-2 mb-3 text-xs font-mono text-cyan-500/45 tracking-widest">
-                    <CheckCircle size={11} className="text-green-400/60" />
+                  <div className="flex items-center gap-2 mb-3 text-xs font-mono text-green-400/80 tracking-widest">
+                    <CheckCircle size={12} />
                     HIGHLIGHTS
                   </div>
                   <div className="space-y-2">
                     {selected.highlights.map((h, i) => (
-                      <motion.div
-                        key={i}
-                        initial={{ opacity: 0, x: -8 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.25 + i * 0.06 }}
-                        className="flex items-start gap-3 text-sm text-green-400/75"
-                      >
-                        <CheckCircle size={13} className="text-green-400/50 mt-0.5 shrink-0" />
-                        {h}
-                      </motion.div>
+                      <div key={i} className="flex items-start gap-2.5 text-sm text-green-300/90">
+                        <CheckCircle size={14} className="text-green-400 mt-0.5 shrink-0" />
+                        <span>{h}</span>
+                      </div>
                     ))}
                   </div>
                 </div>
 
                 <div className="mb-5">
-                  <div className="text-xs font-mono text-cyan-500/45 tracking-widest mb-3">TECH STACK</div>
+                  <div className="text-xs font-mono text-cyan-400/75 tracking-widest mb-3">
+                    TECH STACK
+                  </div>
                   <div className="flex flex-wrap gap-2">
                     {selected.stack.map((tech) => (
                       <span
                         key={tech}
                         className="text-xs font-mono px-3 py-1 rounded"
                         style={{
-                          background: "rgba(0,212,255,0.07)",
-                          border: "1px solid rgba(0,212,255,0.18)",
-                          color: "#00D4FF",
+                          background: "rgba(0,212,255,0.09)",
+                          border: "1px solid rgba(0,212,255,0.24)",
+                          color: "#8ce9ff",
                         }}
                       >
                         {tech}
@@ -316,10 +385,17 @@ export default function ExperienceDatabase() {
 
                 <div
                   className="rounded-lg p-4"
-                  style={{ background: "rgba(0,255,136,0.04)", border: "1px solid rgba(0,255,136,0.13)" }}
+                  style={{
+                    background: "rgba(0,255,136,0.06)",
+                    border: "1px solid rgba(0,255,136,0.2)",
+                  }}
                 >
-                  <div className="text-xs font-mono text-green-400/45 tracking-widest mb-1.5">SUMMARY</div>
-                  <div className="text-sm font-mono text-green-400/75">{selected.summary}</div>
+                  <div className="text-xs font-mono text-green-400/75 tracking-widest mb-1">
+                    SUMMARY
+                  </div>
+                  <div className="text-sm font-mono text-green-200/90 leading-relaxed">
+                    {selected.summary}
+                  </div>
                 </div>
               </div>
             </motion.div>

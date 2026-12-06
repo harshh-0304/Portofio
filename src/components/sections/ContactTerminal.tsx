@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   GitBranch,
@@ -10,15 +11,16 @@ import {
   Send,
   ChevronRight,
   Globe,
+  Copy,
+  Check,
 } from "lucide-react";
-import { useState } from "react";
 import { profile } from "@/lib/data";
 
-const links = [
+const contactLinks = [
   {
     icon: GitBranch,
     label: "GitHub",
-    sub: "View open source work",
+    sub: "github.com/harshh-0304",
     href: profile.github,
     color: "#00D4FF",
     command: "open github",
@@ -26,9 +28,9 @@ const links = [
   {
     icon: Link2,
     label: "LinkedIn",
-    sub: "Professional network",
+    sub: "linkedin.com/in/harshh33",
     href: profile.linkedin,
-    color: "#0ea5e9",
+    color: "#38bdf8",
     command: "open linkedin",
   },
   {
@@ -38,13 +40,14 @@ const links = [
     href: `mailto:${profile.email}`,
     color: "#00FF88",
     command: "send email",
+    copyable: true,
   },
   {
     icon: Download,
     label: "Resume",
-    sub: "Download PDF",
+    sub: "Download Resume PDF",
     href: profile.resumeUrl,
-    color: "#7B61FF",
+    color: "#b7a6ff",
     command: "download resume",
     download: true,
   },
@@ -58,57 +61,108 @@ const links = [
   },
 ];
 
+const quickCommands = ["help", "whoami", "copy email", "download resume"];
+
 export default function ContactTerminal() {
   const [terminalLines, setTerminalLines] = useState<string[]>([
-    "> JARVIS COMMUNICATION TERMINAL v4.2",
-    "> CONNECTION ESTABLISHED",
-    "> AWAITING INPUT...",
+    "> HARSH.OS COMMUNICATION TERMINAL",
+    "> READY — TYPE 'help' OR SELECT A QUICK COMMAND",
   ]);
   const [input, setInput] = useState("");
-  const [hovered, setHovered] = useState<string | null>(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const logEndRef = useRef<HTMLDivElement>(null);
 
-  const handleCommand = (cmd: string) => {
-    const line = `> $ ${cmd}`;
-    const responses: Record<string, string> = {
-      "open github": "> LAUNCHING GITHUB PROFILE...",
-      "open linkedin": "> OPENING LINKEDIN CONNECTION...",
-      "open website": "> OPENING HARSHJADAV.COM...",
-      "send email": "> INITIATING EMAIL CLIENT...",
-      "download resume": "> DOWNLOADING ENGINEER PROFILE PDF...",
-      help: "> COMMANDS: open github | open linkedin | open website | send email | download resume",
-      clear: "__CLEAR__",
-    };
+  useEffect(() => {
+    logEndRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [terminalLines]);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  const runCommand = async (rawCmd: string, executeAction: boolean) => {
+    const cmd = rawCmd.trim().toLowerCase();
+    if (!cmd) return;
+    const line = `> $ ${rawCmd.trim()}`;
 
     if (cmd === "clear") {
-      setTerminalLines(["> TERMINAL CLEARED", "> AWAITING INPUT..."]);
+      setTerminalLines(["> TERMINAL CLEARED"]);
       return;
     }
 
-    const response = responses[cmd.toLowerCase()] ?? `> ERROR: Unknown command '${cmd}'. Type 'help' for commands.`;
-    setTerminalLines((prev) => [...prev.slice(-8), line, response]);
+    const actions: Record<string, () => Promise<string> | string> = {
+      "open github": () => {
+        if (executeAction) window.open(profile.github, "_blank", "noopener,noreferrer");
+        return "> OPENING GITHUB: github.com/harshh-0304";
+      },
+      "open linkedin": () => {
+        if (executeAction) window.open(profile.linkedin, "_blank", "noopener,noreferrer");
+        return "> OPENING LINKEDIN: linkedin.com/in/harshh33";
+      },
+      "open website": () => {
+        if (executeAction) window.open(profile.website, "_blank", "noopener,noreferrer");
+        return "> OPENING WEBSITE: harshjadav.com";
+      },
+      "send email": () => {
+        if (executeAction) window.location.href = `mailto:${profile.email}`;
+        return `> LAUNCHING MAIL CLIENT TO ${profile.email}`;
+      },
+      "copy email": async () => {
+        const ok = await copyEmail();
+        return ok
+          ? `> COPIED ${profile.email} TO CLIPBOARD`
+          : `> EMAIL: ${profile.email}`;
+      },
+      "download resume": () => {
+        if (executeAction) {
+          const a = document.createElement("a");
+          a.href = profile.resumeUrl;
+          a.download = "Harsh_Jadav_Resume.pdf";
+          a.click();
+        }
+        return "> DOWNLOADING Harsh_Jadav_Resume.pdf...";
+      },
+      whoami: () => `> ${profile.name} — ${profile.role} (${profile.location})`,
+      stack: () => `> ${profile.tagline}`,
+      help: () =>
+        "> COMMANDS: open github | open linkedin | open website | copy email | send email | download resume | whoami | stack | clear",
+    };
+
+    const handler = actions[cmd];
+    const response = handler
+      ? await handler()
+      : `> ERROR: Unknown command '${rawCmd.trim()}'. Type 'help'.`;
+
+    setTerminalLines((prev) => [...prev.slice(-10), line, response]);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim()) return;
-    handleCommand(input.trim());
+    runCommand(input, true);
     setInput("");
   };
 
   return (
-    <section className="py-12 md:py-24 px-5">
+    <section className="py-12 md:py-20 px-5">
       <div className="max-w-6xl mx-auto">
-
         <motion.div
-          className="mb-8 md:mb-12"
-          initial={{ opacity: 0, y: 20 }}
+          className="mb-8 md:mb-10"
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.35 }}
         >
-          <div className="hidden md:flex items-center gap-3 mb-3">
-            <div className="h-px flex-1 max-w-[60px] bg-gradient-to-r from-transparent to-cyan-500/50" />
-            <span className="text-xs font-mono text-cyan-500/50 tracking-[0.3em]">SECTION 06</span>
+          <div className="hidden md:flex items-center gap-3 mb-2.5">
+            <div className="h-px flex-1 max-w-[60px] bg-gradient-to-r from-transparent to-cyan-400/60" />
+            <span className="text-xs font-mono text-cyan-400/75 tracking-[0.28em]">SECTION 08</span>
             <div className="h-px flex-1 bg-cyan-500/20" />
           </div>
           <p className="mobile-section-label md:hidden mb-2">Contact</p>
@@ -116,234 +170,174 @@ export default function ContactTerminal() {
             <span className="md:hidden">Get in Touch</span>
             <span className="hidden md:inline">CONTACT TERMINAL</span>
           </h2>
-          <p className="hidden md:block text-cyan-500/40 font-mono text-sm mt-2 tracking-widest">
-            ESTABLISH SECURE COMMUNICATION CHANNEL
+          <p className="text-slate-400 font-mono text-xs md:text-sm mt-1.5 tracking-wider">
+            DIRECT CHANNELS &amp; INTERACTIVE COMMAND LINE
           </p>
-          <p className="md:hidden text-sm text-white/35 mt-1">Open to full-time and contract roles</p>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
-
-          <div className="md:hidden space-y-2.5">
-            {links.map((link, i) => {
+          <div className="space-y-3">
+            {contactLinks.map((link) => {
               const Icon = link.icon;
               return (
-                <motion.a
+                <div
                   key={link.label}
-                  href={link.href}
-                  target={link.download ? undefined : "_blank"}
-                  rel="noopener noreferrer"
-                  download={link.download ? "Harsh_Jadav_Resume.pdf" : undefined}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.35, delay: i * 0.07 }}
-                  className="flex items-center gap-4 p-4 rounded-xl w-full active:scale-[0.98] transition-transform"
+                  className="flex items-center gap-3.5 p-3.5 md:p-4 rounded-xl hud-card"
                   style={{
-                    background: "rgba(255,255,255,0.03)",
-                    border: "1px solid rgba(255,255,255,0.07)",
+                    background: "rgba(0,212,255,0.03)",
+                    border: "1px solid rgba(0,212,255,0.16)",
                   }}
                 >
-                  <div
-                    className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
-                    style={{ background: `${link.color}12`, border: `1px solid ${link.color}20` }}
+                  <a
+                    href={link.href}
+                    target={link.download || link.copyable ? undefined : "_blank"}
+                    rel={link.download ? undefined : "noopener noreferrer"}
+                    download={link.download ? "Harsh_Jadav_Resume.pdf" : undefined}
+                    onClick={() => runCommand(link.command, false)}
+                    className="flex items-center gap-3.5 flex-1 min-w-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg"
                   >
-                    <Icon size={20} style={{ color: link.color }} />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="text-sm font-sans font-semibold text-white/80">{link.label}</div>
-                    <div className="text-xs text-white/35 mt-0.5 truncate font-sans">{link.sub}</div>
-                  </div>
-                  <ChevronRight size={16} className="text-white/20 shrink-0" />
-                </motion.a>
-              );
-            })}
-
-            <motion.div
-              className="flex items-center gap-3 p-4 rounded-xl mt-2"
-              style={{ background: "rgba(0,255,136,0.04)", border: "1px solid rgba(0,255,136,0.14)" }}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.35 }}
-            >
-              <div className="w-2 h-2 rounded-full bg-green-400 shrink-0" />
-              <div>
-                <div className="text-sm font-sans font-semibold text-green-400">Available for opportunities</div>
-                <div className="text-xs text-green-400/45 mt-0.5 font-sans">Open to full-time & contract roles</div>
-              </div>
-            </motion.div>
-          </div>
-
-          <motion.div
-            className="hidden md:block space-y-4"
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            {links.map((link, i) => {
-              const Icon = link.icon;
-              const isHov = hovered === link.label;
-
-              return (
-                <motion.a
-                  key={link.label}
-                  href={link.href}
-                  target={link.download ? undefined : "_blank"}
-                  rel="noopener noreferrer"
-                  download={link.download}
-                  onClick={() => handleCommand(link.command)}
-                  onHoverStart={() => setHovered(link.label)}
-                  onHoverEnd={() => setHovered(null)}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className="flex items-center gap-4 p-4 rounded-xl relative overflow-hidden group"
-                  style={{
-                    background: isHov ? `${link.color}08` : "rgba(0,212,255,0.02)",
-                    border: isHov ? `1px solid ${link.color}40` : "1px solid rgba(0,212,255,0.1)",
-                    boxShadow: isHov ? `0 0 20px ${link.color}15` : "none",
-                    transition: "all 0.3s ease",
-                  }}
-                  whileHover={{ x: 4 }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  <div
-                    className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 transition-all"
-                    style={{ background: `${link.color}15`, border: `1px solid ${link.color}25` }}
-                  >
-                    <Icon size={22} style={{ color: link.color }} />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="font-mono font-bold text-sm tracking-wider" style={{ color: link.color }}>
-                      {link.label.toUpperCase()}
+                    <div
+                      className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
+                      style={{
+                        background: `${link.color}18`,
+                        border: `1px solid ${link.color}35`,
+                      }}
+                    >
+                      <Icon size={20} style={{ color: link.color }} />
                     </div>
-                    <div className="text-xs font-mono text-cyan-500/40 mt-0.5 truncate">{link.sub}</div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-mono text-cyan-500/20 hidden sm:block tracking-widest">
-                      {link.command}
-                    </span>
+                    <div className="flex-1 min-w-0">
+                      <div
+                        className="font-mono font-bold text-sm tracking-wider"
+                        style={{ color: link.color }}
+                      >
+                        {link.label.toUpperCase()}
+                      </div>
+                      <div className="text-xs font-mono text-slate-300 mt-0.5 truncate">
+                        {link.sub}
+                      </div>
+                    </div>
                     <ChevronRight
                       size={16}
-                      className="transition-transform group-hover:translate-x-1"
-                      style={{ color: `${link.color}50` }}
+                      className="text-slate-400 group-hover:text-cyan-300 group-hover:translate-x-0.5 transition-all shrink-0"
                     />
-                  </div>
+                  </a>
 
-                  {isHov && (
-                    <motion.div
-                      className="absolute top-0 bottom-0 w-0.5"
-                      style={{ background: `${link.color}60` }}
-                      animate={{ left: ["-1%", "102%"] }}
-                      transition={{ duration: 0.8, ease: "easeInOut" }}
-                    />
+                  {link.copyable && (
+                    <button
+                      type="button"
+                      onClick={() => runCommand("copy email", true)}
+                      aria-label="Copy email address"
+                      className="px-2.5 py-2 rounded-lg text-xs font-mono flex items-center gap-1.5 border border-green-400/30 text-green-300 bg-green-500/10 hover:bg-green-500/20 transition-colors shrink-0"
+                    >
+                      {copiedEmail ? <Check size={13} /> : <Copy size={13} />}
+                      <span>{copiedEmail ? "COPIED" : "COPY"}</span>
+                    </button>
                   )}
-                </motion.a>
+                </div>
               );
             })}
 
-            <motion.div
-              className="p-4 rounded-xl"
-              style={{ background: "rgba(0,255,136,0.04)", border: "1px solid rgba(0,255,136,0.2)" }}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.5 }}
+            <div
+              className="p-4 rounded-xl flex items-center gap-3"
+              style={{
+                background: "rgba(0,255,136,0.06)",
+                border: "1px solid rgba(0,255,136,0.24)",
+              }}
             >
-              <div className="flex items-center gap-3">
-                <motion.div
-                  className="w-3 h-3 rounded-full bg-green-400"
-                  animate={{ opacity: [1, 0.3, 1] }}
-                  transition={{ duration: 1.5, repeat: Infinity }}
-                />
-                <div>
-                  <div className="text-sm font-mono font-bold text-green-400 tracking-wider">
-                    AVAILABLE FOR OPPORTUNITIES
-                  </div>
-                  <div className="text-xs font-mono text-green-400/40 mt-0.5 tracking-widest">
-                    OPEN TO FULL-TIME / CONTRACT ROLES
-                  </div>
+              <span className="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse shrink-0" />
+              <div>
+                <div className="text-sm font-mono font-bold text-green-400 tracking-wider">
+                  AVAILABLE FOR OPPORTUNITIES
+                </div>
+                <div className="text-xs font-mono text-green-300/75 mt-0.5 tracking-wider">
+                  OPEN TO FULL-TIME &amp; CONTRACT SOFTWARE ENGINEERING ROLES
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
-          <motion.div
-            className="hidden md:block rounded-xl overflow-hidden"
-            style={{ background: "rgba(0,0,0,0.7)", border: "1px solid rgba(0,212,255,0.2)" }}
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+          <div
+            className="hidden md:flex flex-col rounded-xl overflow-hidden"
+            style={{
+              background: "rgba(2, 8, 14, 0.88)",
+              border: "1px solid rgba(0,212,255,0.24)",
+            }}
           >
             <div
-              className="flex items-center gap-2 px-4 py-3 border-b"
-              style={{ borderColor: "rgba(0,212,255,0.15)" }}
+              className="flex items-center justify-between px-4 py-3 border-b"
+              style={{ borderColor: "rgba(0,212,255,0.16)" }}
             >
-              <div className="flex gap-1.5">
-                <div className="w-3 h-3 rounded-full bg-red-500/70" />
-                <div className="w-3 h-3 rounded-full bg-yellow-500/70" />
-                <div className="w-3 h-3 rounded-full bg-green-500/70" />
+              <div className="flex items-center gap-2">
+                <div className="flex gap-1.5">
+                  <div className="w-2.5 h-2.5 rounded-full bg-red-500/75" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/75" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-green-500/75" />
+                </div>
+                <div className="flex items-center gap-2 ml-2 text-xs font-mono text-cyan-300/75 tracking-widest">
+                  <Terminal size={12} />
+                  HARSH.OS // TERMINAL
+                </div>
               </div>
-              <div className="flex items-center gap-2 ml-2 text-xs font-mono text-cyan-500/40 tracking-widest">
-                <Terminal size={12} />
-                JARVIS.TERMINAL
+
+              <div className="flex items-center gap-1.5">
+                {quickCommands.map((qc) => (
+                  <button
+                    key={qc}
+                    type="button"
+                    onClick={() => runCommand(qc, true)}
+                    className="text-[10px] font-mono px-2 py-0.5 rounded border border-cyan-500/20 text-cyan-300/75 hover:text-cyan-200 hover:bg-cyan-500/12 transition-colors"
+                  >
+                    {qc}
+                  </button>
+                ))}
               </div>
             </div>
 
-            <div className="p-4 font-mono text-xs space-y-1 min-h-[200px] max-h-[280px] overflow-y-auto">
+            <div className="p-4 font-mono text-xs space-y-1.5 flex-1 min-h-[220px] max-h-[300px] overflow-y-auto">
               {terminalLines.map((line, i) => (
-                <motion.div
+                <div
                   key={i}
-                  initial={{ opacity: 0, x: -5 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.2 }}
                   className={
                     line.includes("ERROR")
                       ? "text-red-400"
                       : line.includes("$ ")
-                      ? "text-white/70"
-                      : "text-cyan-400/70"
+                      ? "text-white"
+                      : "text-cyan-300/90"
                   }
                 >
                   {line}
-                </motion.div>
+                </div>
               ))}
+              <div ref={logEndRef} />
             </div>
 
             <form
               onSubmit={handleSubmit}
               className="flex items-center gap-2 px-4 py-3 border-t"
-              style={{ borderColor: "rgba(0,212,255,0.15)" }}
+              style={{ borderColor: "rgba(0,212,255,0.16)" }}
             >
-              <Send size={12} className="text-cyan-500/40 shrink-0" />
-              <span className="text-cyan-500/40 font-mono text-xs">$</span>
+              <Send size={13} className="text-cyan-400/75 shrink-0" />
+              <span className="text-cyan-400 font-mono text-xs">$</span>
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Type 'help' for available commands..."
-                className="flex-1 bg-transparent font-mono text-xs text-cyan-300/80 outline-none placeholder:text-cyan-500/20 tracking-wider"
+                aria-label="Terminal command input"
+                placeholder="Type 'help', 'copy email', 'open github'..."
+                className="flex-1 bg-transparent font-mono text-xs text-cyan-100 outline-none placeholder:text-slate-500 tracking-wide"
               />
             </form>
-          </motion.div>
+          </div>
         </div>
 
-        <motion.div
-          className="mt-16 pt-8 border-t border-white/5 text-center"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-        >
-          <div className="text-xs text-white/20">&copy; {new Date().getFullYear()} Harsh Jadav</div>
-          <div className="text-[11px] text-white/12 mt-1">
-            Built with Next.js · TypeScript · Framer Motion
+        <footer className="mt-14 pt-6 border-t border-cyan-500/15 text-center">
+          <div className="text-xs font-mono text-slate-400">
+            &copy; {new Date().getFullYear()} Harsh Jadav · HARSH.OS
           </div>
-        </motion.div>
+          <div className="text-[11px] font-mono text-slate-500 mt-1">
+            Next.js · TypeScript · Tailwind CSS · Framer Motion
+          </div>
+        </footer>
       </div>
     </section>
   );

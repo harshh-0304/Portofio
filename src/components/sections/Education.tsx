@@ -8,141 +8,128 @@ export default function Education() {
   const edu = education[0];
 
   return (
-    <section className="py-24 px-4">
+    <section className="py-12 md:py-20 px-5">
       <div className="max-w-6xl mx-auto">
         <motion.div
-          className="mb-12"
-          initial={{ opacity: 0, y: 20 }}
+          className="mb-8 md:mb-10"
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.35 }}
         >
-          <div className="flex items-center gap-3 mb-3">
-            <div className="h-px flex-1 max-w-[60px] bg-gradient-to-r from-transparent to-cyan-500/50" />
-            <span className="text-xs font-mono text-cyan-500/50 tracking-[0.3em]">SECTION 05</span>
+          <div className="hidden md:flex items-center gap-3 mb-2.5">
+            <div className="h-px flex-1 max-w-[60px] bg-gradient-to-r from-transparent to-cyan-400/60" />
+            <span className="text-xs font-mono text-cyan-400/75 tracking-[0.28em]">
+              SECTION 05
+            </span>
             <div className="h-px flex-1 bg-cyan-500/20" />
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold font-mono neon-cyan">EDUCATION</h2>
-          <p className="text-cyan-500/40 font-mono text-sm mt-2 tracking-widest">
-            ACADEMIC PROFILE
+          <p className="mobile-section-label md:hidden mb-2">Education</p>
+          <h2 className="text-2xl md:text-4xl font-bold font-mono neon-cyan">EDUCATION</h2>
+          <p className="hidden md:block text-slate-400 font-mono text-xs md:text-sm mt-1.5 tracking-widest">
+            ACADEMIC FOUNDATION &amp; ENGINEERING KNOWLEDGE MAP
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <motion.div
-            className="jarvis-panel rounded-xl p-7 relative overflow-hidden"
-            initial={{ opacity: 0, y: 24 }}
+            className="jarvis-panel rounded-xl p-6 md:p-7 relative overflow-hidden"
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.3 }}
           >
-            <motion.div
+            <div
               className="absolute top-0 left-0 right-0 h-0.5"
-              style={{ background: "linear-gradient(90deg, #00D4FF, rgba(0,212,255,0.1))" }}
-              initial={{ scaleX: 0, originX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+              style={{ background: "linear-gradient(90deg, #00D4FF, rgba(0,212,255,0.12))" }}
             />
 
             <div
-              className="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
+              className="w-11 h-11 rounded-xl flex items-center justify-center mb-4"
               style={{
-                background: "rgba(0,212,255,0.08)",
-                border: "1px solid rgba(0,212,255,0.2)",
+                background: "rgba(0,212,255,0.1)",
+                border: "1px solid rgba(0,212,255,0.28)",
               }}
             >
-              <GraduationCap size={22} className="text-cyan-400" />
+              <GraduationCap size={20} className="text-cyan-300" />
             </div>
 
-            <div className="text-xs font-mono text-cyan-500/35 tracking-widest mb-2">
+            <div className="text-xs font-mono text-cyan-400/70 tracking-widest mb-1.5">
               DEGREE
             </div>
-            <h3 className="text-xl font-bold font-mono text-cyan-200 mb-1">{edu.degree}</h3>
-            <div className="text-base font-mono text-cyan-400/65 mb-1">{edu.institution}</div>
-            <div className="text-sm font-mono text-cyan-500/40 mb-5">{edu.location}</div>
+            <h3 className="text-xl font-bold font-mono text-cyan-100 mb-1">{edu.degree}</h3>
+            <div className="text-base font-mono text-cyan-300/90 mb-0.5">{edu.institution}</div>
+            <div className="text-sm font-mono text-slate-400 mb-4">{edu.location}</div>
 
             <div className="flex flex-wrap gap-4 mb-5">
-              <div className="flex items-center gap-2 text-xs font-mono text-cyan-500/40">
-                <Calendar size={11} />
+              <div className="flex items-center gap-2 text-xs font-mono text-slate-300">
+                <Calendar size={12} className="text-cyan-400" />
                 {edu.period}
               </div>
               <div className="flex items-center gap-2 text-xs font-mono">
-                <Award size={11} className="text-amber-400/60" />
-                <span className="text-amber-400/80 font-bold">CGPA: {edu.cgpa}</span>
+                <Award size={12} className="text-amber-400" />
+                <span className="text-amber-300 font-bold">CGPA: {edu.cgpa}</span>
               </div>
             </div>
 
             <div className="space-y-2">
               {edu.highlights.map((h, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, x: -8 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.2 + i * 0.08 }}
-                  className="flex items-start gap-2 text-sm text-cyan-100/55"
-                >
-                  <ChevronRight size={13} className="text-cyan-500/35 mt-0.5 shrink-0" />
-                  {h}
-                </motion.div>
+                <div key={i} className="flex items-start gap-2 text-sm text-slate-300">
+                  <ChevronRight size={14} className="text-cyan-400 mt-0.5 shrink-0" />
+                  <span>{h}</span>
+                </div>
               ))}
             </div>
 
-            <div className="absolute bottom-4 right-4 w-5 h-5 corner-br" />
+            <div className="absolute bottom-4 right-4 w-5 h-5 corner-br opacity-75" />
           </motion.div>
 
           <motion.div
-            className="jarvis-panel rounded-xl p-7"
-            initial={{ opacity: 0, y: 24 }}
+            className="jarvis-panel rounded-xl p-6 md:p-7"
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.15 }}
+            transition={{ duration: 0.3, delay: 0.08 }}
           >
-            <div className="text-xs font-mono text-cyan-500/35 tracking-widest mb-2">
+            <div className="text-xs font-mono text-cyan-400/70 tracking-widest mb-1.5">
               CORE CONCEPTS
             </div>
-            <h3 className="text-lg font-bold font-mono text-cyan-200 mb-5">
+            <h3 className="text-lg font-bold font-mono text-cyan-100 mb-4">
               Engineering Knowledge Map
             </h3>
 
             <div className="flex flex-wrap gap-2">
-              {concepts.map((concept, i) => (
-                <motion.span
+              {concepts.map((concept) => (
+                <span
                   key={concept}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.1 + i * 0.04 }}
-                  whileHover={{ scale: 1.05 }}
-                  className="text-xs font-mono px-3 py-1.5 rounded-lg cursor-default"
+                  className="text-xs font-mono px-3 py-1.5 rounded-lg"
                   style={{
-                    background: "rgba(0,212,255,0.06)",
-                    border: "1px solid rgba(0,212,255,0.15)",
-                    color: "rgba(0,212,255,0.7)",
+                    background: "rgba(0,212,255,0.08)",
+                    border: "1px solid rgba(0,212,255,0.22)",
+                    color: "#9ae8ff",
                   }}
                 >
                   {concept}
-                </motion.span>
+                </span>
               ))}
             </div>
 
-            <div className="mt-7 pt-5" style={{ borderTop: "1px solid rgba(0,212,255,0.08)" }}>
-              <div className="text-xs font-mono text-cyan-500/35 tracking-widest mb-3">
+            <div className="mt-6 pt-5" style={{ borderTop: "1px solid rgba(0,212,255,0.14)" }}>
+              <div className="text-xs font-mono text-cyan-400/70 tracking-widest mb-3">
                 CURRENT FOCUS
               </div>
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {[
                   "Idempotent payment ledgers & distributed transaction locks (PostgreSQL, Redis)",
                   "Edge-serverless APIs & compliance-hardened SaaS (ISO 27001, SOC 2, GDPR)",
                   "Applied AI systems across multi-engine LLMs, voice AI & threat intelligence",
                 ].map((item, i) => (
-                  <div key={i} className="flex items-start gap-2 text-sm text-cyan-100/50">
+                  <div key={i} className="flex items-start gap-2.5 text-sm text-slate-300">
                     <div
-                      className="w-1.5 h-1.5 rounded-full shrink-0 mt-1.5"
-                      style={{ background: "rgba(0,255,136,0.6)" }}
+                      className="w-1.5 h-1.5 rounded-full shrink-0 mt-2"
+                      style={{ background: "#00FF88" }}
                     />
-                    {item}
+                    <span>{item}</span>
                   </div>
                 ))}
               </div>

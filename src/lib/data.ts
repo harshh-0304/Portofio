@@ -206,6 +206,7 @@ export const projects = [
     highlight: "1,200+ titles · ACID wallet locks · dual-ledger verified",
     color: "cyan",
     featured: true,
+    domains: ["Backend & FinTech", "Security & Edge"],
   },
   {
     id: "project-02",
@@ -227,6 +228,7 @@ export const projects = [
     highlight: "33 modules audited · ISO 27001 / SOC 2 / GDPR · GKE",
     color: "emerald",
     featured: true,
+    domains: ["AI & ML", "Security & Edge", "Backend & FinTech"],
   },
   {
     id: "project-03",
@@ -248,6 +250,7 @@ export const projects = [
     highlight: "99.56% ROC-AUC · 30 URL features · CLI + API + UI",
     color: "cyan",
     featured: true,
+    domains: ["Security & Edge", "AI & ML"],
   },
   {
     id: "project-04",
@@ -269,6 +272,7 @@ export const projects = [
     highlight: "Full-duplex WS · LLaMA 3.3 · Whisper + Edge-TTS",
     color: "violet",
     featured: true,
+    domains: ["AI & ML", "Full-Stack"],
   },
   {
     id: "project-05",
@@ -290,6 +294,7 @@ export const projects = [
     highlight: "FastAPI + Next.js · Gemini AIOps · Alembic + Docker",
     color: "amber",
     featured: true,
+    domains: ["AI & ML", "Backend & FinTech", "Full-Stack"],
   },
   {
     id: "project-06",
@@ -311,6 +316,7 @@ export const projects = [
     highlight: "10,000+ entries · 36–80 ms warm loads · Cloudflare Workers",
     color: "emerald",
     featured: true,
+    domains: ["Security & Edge", "AI & ML", "Full-Stack"],
   },
   {
     id: "project-07",
@@ -332,6 +338,7 @@ export const projects = [
     highlight: "Full-stack MERN · JWT RBAC · Razorpay",
     color: "emerald",
     featured: false,
+    domains: ["Full-Stack", "Backend & FinTech"],
   },
   {
     id: "project-08",
@@ -353,6 +360,7 @@ export const projects = [
     highlight: "Modular ERP · 3-tier architecture · SQL Server",
     color: "violet",
     featured: false,
+    domains: ["Full-Stack", "Backend & FinTech"],
   },
   {
     id: "project-09",
@@ -374,6 +382,7 @@ export const projects = [
     highlight: "ML-driven · dynamic scoring · Flask REST API",
     color: "amber",
     featured: false,
+    domains: ["AI & ML", "Full-Stack"],
   },
   {
     id: "project-10",
@@ -395,6 +404,7 @@ export const projects = [
     highlight: "ASP.NET Core MVC · EF Core · SQL Server",
     color: "violet",
     featured: false,
+    domains: ["Full-Stack"],
   },
 ];
 
@@ -500,13 +510,10 @@ export const currentOperations = {
 };
 
 export const bootLines = [
-  { text: "INITIALIZING HARSH OS...", delay: 0 },
-  { text: "LOADING ENGINEER PROFILE...", delay: 120 },
-  { text: "SCANNING EXPERIENCE DATABASE...", delay: 260 },
-  { text: "CONNECTING PROJECT ARCHIVE...", delay: 400 },
-  { text: "LOADING SKILL MATRIX...", delay: 530 },
-  { text: "ANALYZING GITHUB REPOSITORIES...", delay: 660 },
-  { text: "ESTABLISHING SECURE CONNECTION...", delay: 790 },
-  { text: "SYSTEM READY", delay: 900 },
-  { text: "WELCOME, HARSH JADAV", delay: 1000 },
+  { text: "INITIALIZING HARSH.OS KERNEL...", delay: 0 },
+  { text: "LOADING ENGINEER PROFILE & LEDGERS...", delay: 90 },
+  { text: "SYNCING 10+ SHIPPED SYSTEMS...", delay: 180 },
+  { text: "MOUNTING SKILL MATRIX & TELEMETRY...", delay: 270 },
+  { text: "SECURITY HANDSHAKE VERIFIED", delay: 360 },
+  { text: "WELCOME, HARSH JADAV", delay: 450 },
 ];
