@@ -29,11 +29,16 @@ export async function GET() {
     const [userRes, reposRes] = await Promise.all([
       fetch(`https://api.github.com/users/${USERNAME}`, {
         headers,
+        signal: AbortSignal.timeout(5000),
         next: { revalidate: 3600 },
       }),
       fetch(
         `https://api.github.com/users/${USERNAME}/repos?sort=updated&per_page=30&type=owner`,
-        { headers, next: { revalidate: 3600 } }
+        {
+          headers,
+          signal: AbortSignal.timeout(5000),
+          next: { revalidate: 3600 },
+        }
       ),
     ]);
 
@@ -45,8 +50,10 @@ export async function GET() {
     }
 
     const user = await userRes.json();
-    const rawRepos: RawRepo[] = await reposRes.json();
-    const repos = rawRepos.filter((r) => !r.fork && !r.archived);
+    const rawRepos = await reposRes.json();
+    const repos: RawRepo[] = Array.isArray(rawRepos)
+      ? rawRepos.filter((r) => !r.fork && !r.archived)
+      : [];
 
     const langCounts: Record<string, number> = {};
     let totalStars = 0;
