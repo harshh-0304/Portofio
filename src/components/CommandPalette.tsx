@@ -18,10 +18,17 @@ interface Props {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onNavigate: (section: string) => void;
+  onOpenResume?: () => void;
   onReplayBoot?: () => void;
 }
 
-export default function CommandPalette({ open, onOpenChange, onNavigate, onReplayBoot }: Props) {
+export default function CommandPalette({
+  open,
+  onOpenChange,
+  onNavigate,
+  onOpenResume,
+  onReplayBoot,
+}: Props) {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -104,10 +111,20 @@ export default function CommandPalette({ open, onOpenChange, onNavigate, onRepla
         category: "NAVIGATION",
       },
       {
-        id: "resume",
-        label: "Download Resume",
-        description: "Download Harsh Jadav Resume PDF",
+        id: "preview-resume",
+        label: "Preview Resume",
+        description: "Open interactive PDF resume viewer",
         shortcut: "R",
+        action: () =>
+          onOpenResume
+            ? onOpenResume()
+            : window.open(profile.resumeUrl, "_blank", "noopener,noreferrer"),
+        category: "ACTION",
+      },
+      {
+        id: "resume",
+        label: "Download Resume PDF",
+        description: "Download Harsh Jadav Resume PDF",
         action: () => {
           const a = document.createElement("a");
           a.href = profile.resumeUrl;
@@ -168,7 +185,7 @@ export default function CommandPalette({ open, onOpenChange, onNavigate, onRepla
     }
 
     return base;
-  }, [onNavigate, onReplayBoot]);
+  }, [onNavigate, onOpenResume, onReplayBoot]);
 
   const filtered = useMemo(
     () =>

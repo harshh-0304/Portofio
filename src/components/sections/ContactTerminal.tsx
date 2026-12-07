@@ -6,7 +6,7 @@ import {
   GitBranch,
   Link2,
   Mail,
-  Download,
+  FileText,
   Terminal,
   Send,
   ChevronRight,
@@ -43,13 +43,13 @@ const contactLinks = [
     copyable: true,
   },
   {
-    icon: Download,
+    icon: FileText,
     label: "Resume",
-    sub: "Download Resume PDF",
+    sub: "Preview or download PDF",
     href: profile.resumeUrl,
     color: "#b7a6ff",
-    command: "download resume",
-    download: true,
+    command: "preview resume",
+    isResume: true,
   },
   {
     icon: Globe,
@@ -61,19 +61,48 @@ const contactLinks = [
   },
 ];
 
-const quickCommands = ["help", "whoami", "copy email", "download resume"];
+const inquiryPresets = [
+  { label: "Full-Time Role", subject: "Software Engineer Role Inquiry" },
+  { label: "Contract / SaaS", subject: "Contract / Backend Architecture Inquiry" },
+  { label: "Tech Chat", subject: "Hello Harsh" },
+];
 
-export default function ContactTerminal() {
+const commandNames = [
+  "open github",
+  "open linkedin",
+  "open website",
+  "copy email",
+  "send email",
+  "preview resume",
+  "download resume",
+  "whoami",
+  "stack",
+  "help",
+  "clear",
+];
+
+const quickCommands = ["help", "whoami", "copy email", "preview resume"];
+
+interface Props {
+  onOpenResume?: () => void;
+}
+
+export default function ContactTerminal({ onOpenResume }: Props) {
   const [terminalLines, setTerminalLines] = useState<string[]>([
     "> HARSH.OS COMMUNICATION TERMINAL",
-    "> READY — TYPE 'help' OR SELECT A QUICK COMMAND",
+    "> READY — TYPE 'help' OR PRESS TAB TO AUTOCOMPLETE",
   ]);
   const [input, setInput] = useState("");
+  const [history, setHistory] = useState<string[]>([]);
+  const [historyIndex, setHistoryIndex] = useState(-1);
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const logEndRef = useRef<HTMLDivElement>(null);
+  const logContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    logEndRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    const el = logContainerRef.current;
+    if (el) {
+      el.scrollTop = el.scrollHeight;
+    }
   }, [terminalLines]);
 
   const copyEmail = async () => {
@@ -88,9 +117,10 @@ export default function ContactTerminal() {
   };
 
   const runCommand = async (rawCmd: string, executeAction: boolean) => {
-    const cmd = rawCmd.trim().toLowerCase();
+    const trimmed = rawCmd.trim();
+    const cmd = trimmed.toLowerCase();
     if (!cmd) return;
-    const line = `> $ ${rawCmd.trim()}`;
+    const line = `> $ ${trimmed}`;
 
     if (cmd === "clear") {
       setTerminalLines(["> TERMINAL CLEARED"]);
@@ -116,9 +146,14 @@ export default function ContactTerminal() {
       },
       "copy email": async () => {
         const ok = await copyEmail();
-        return ok
-          ? `> COPIED ${profile.email} TO CLIPBOARD`
-          : `> EMAIL: ${profile.email}`;
+        return ok ? `> COPIED ${profile.email} TO CLIPBOARD` : `> EMAIL: ${profile.email}`;
+      },
+      "preview resume": () => {
+        if (executeAction) {
+          if (onOpenResume) onOpenResume();
+          else window.open(profile.resumeUrl, "_blank", "noopener,noreferrer");
+        }
+        return "> OPENING RESUME VIEWER...";
       },
       "download resume": () => {
         if (executeAction) {
@@ -131,23 +166,54 @@ export default function ContactTerminal() {
       },
       whoami: () => `> ${profile.name} — ${profile.role} (${profile.location})`,
       stack: () => `> ${profile.tagline}`,
-      help: () =>
-        "> COMMANDS: open github | open linkedin | open website | copy email | send email | download resume | whoami | stack | clear",
+      help: () => `> COMMANDS: ${commandNames.join(" | ")}`,
     };
 
     const handler = actions[cmd];
     const response = handler
       ? await handler()
-      : `> ERROR: Unknown command '${rawCmd.trim()}'. Type 'help'.`;
+      : `> ERROR: Unknown command '${trimmed}'. Type 'help'.`;
 
-    setTerminalLines((prev) => [...prev.slice(-10), line, response]);
+    setTerminalLines((prev) => [...prev.slice(-14), line, response]);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!input.trim()) return;
-    runCommand(input, true);
+    const trimmed = input.trim();
+    if (!trimmed) return;
+    setHistory((prev) => [trimmed, ...prev.filter((h) => h !== trimmed).slice(0, 19)]);
+    setHistoryIndex(-1);
+    runCommand(trimmed, true);
     setInput("");
+  };
+
+  const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Tab") {
+      e.preventDefault();
+      const val = input.trim().toLowerCase();
+      if (!val) return;
+      const matches = commandNames.filter((c) => c.startsWith(val));
+      if (matches.length === 1) {
+        setInput(matches[0]);
+      } else if (matches.length > 1) {
+        setTerminalLines((prev) => [...prev.slice(-14), `> MATCHES: ${matches.join(" · ")}`]);
+      }
+    } else if (e.key === "ArrowUp" && history.length > 0) {
+      e.preventDefault();
+      const next = Math.min(historyIndex + 1, history.length - 1);
+      setHistoryIndex(next);
+      setInput(history[next]);
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (historyIndex <= 0) {
+        setHistoryIndex(-1);
+        setInput("");
+      } else {
+        const next = historyIndex - 1;
+        setHistoryIndex(next);
+        setInput(history[next]);
+      }
+    }
   };
 
   return (
@@ -171,7 +237,7 @@ export default function ContactTerminal() {
             <span className="hidden md:inline">CONTACT TERMINAL</span>
           </h2>
           <p className="text-slate-400 font-mono text-xs md:text-sm mt-1.5 tracking-wider">
-            DIRECT CHANNELS &amp; INTERACTIVE COMMAND LINE
+            DIRECT CHANNELS, QUICK INQUIRY PRESETS &amp; INTERACTIVE CLI
           </p>
         </motion.div>
 
@@ -188,39 +254,74 @@ export default function ContactTerminal() {
                     border: "1px solid rgba(0,212,255,0.16)",
                   }}
                 >
-                  <a
-                    href={link.href}
-                    target={link.download || link.copyable ? undefined : "_blank"}
-                    rel={link.download ? undefined : "noopener noreferrer"}
-                    download={link.download ? "Harsh_Jadav_Resume.pdf" : undefined}
-                    onClick={() => runCommand(link.command, false)}
-                    className="flex items-center gap-3.5 flex-1 min-w-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg"
-                  >
-                    <div
-                      className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
-                      style={{
-                        background: `${link.color}18`,
-                        border: `1px solid ${link.color}35`,
+                  {link.isResume ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        runCommand(link.command, false);
+                        onOpenResume?.();
                       }}
+                      className="flex items-center gap-3.5 flex-1 min-w-0 text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg"
                     >
-                      <Icon size={20} style={{ color: link.color }} />
-                    </div>
-                    <div className="flex-1 min-w-0">
                       <div
-                        className="font-mono font-bold text-sm tracking-wider"
-                        style={{ color: link.color }}
+                        className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
+                        style={{
+                          background: `${link.color}18`,
+                          border: `1px solid ${link.color}35`,
+                        }}
                       >
-                        {link.label.toUpperCase()}
+                        <Icon size={20} style={{ color: link.color }} />
                       </div>
-                      <div className="text-xs font-mono text-slate-300 mt-0.5 truncate">
-                        {link.sub}
+                      <div className="flex-1 min-w-0">
+                        <div
+                          className="font-mono font-bold text-sm tracking-wider"
+                          style={{ color: link.color }}
+                        >
+                          {link.label.toUpperCase()}
+                        </div>
+                        <div className="text-xs font-mono text-slate-300 mt-0.5 truncate">
+                          {link.sub}
+                        </div>
                       </div>
-                    </div>
-                    <ChevronRight
-                      size={16}
-                      className="text-slate-400 group-hover:text-cyan-300 group-hover:translate-x-0.5 transition-all shrink-0"
-                    />
-                  </a>
+                      <ChevronRight
+                        size={16}
+                        className="text-slate-400 group-hover:text-cyan-300 group-hover:translate-x-0.5 transition-all shrink-0"
+                      />
+                    </button>
+                  ) : (
+                    <a
+                      href={link.href}
+                      target={link.copyable ? undefined : "_blank"}
+                      rel={link.copyable ? undefined : "noopener noreferrer"}
+                      onClick={() => runCommand(link.command, false)}
+                      className="flex items-center gap-3.5 flex-1 min-w-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg"
+                    >
+                      <div
+                        className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
+                        style={{
+                          background: `${link.color}18`,
+                          border: `1px solid ${link.color}35`,
+                        }}
+                      >
+                        <Icon size={20} style={{ color: link.color }} />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div
+                          className="font-mono font-bold text-sm tracking-wider"
+                          style={{ color: link.color }}
+                        >
+                          {link.label.toUpperCase()}
+                        </div>
+                        <div className="text-xs font-mono text-slate-300 mt-0.5 truncate">
+                          {link.sub}
+                        </div>
+                      </div>
+                      <ChevronRight
+                        size={16}
+                        className="text-slate-400 group-hover:text-cyan-300 group-hover:translate-x-0.5 transition-all shrink-0"
+                      />
+                    </a>
+                  )}
 
                   {link.copyable && (
                     <button
@@ -237,21 +338,20 @@ export default function ContactTerminal() {
               );
             })}
 
-            <div
-              className="p-4 rounded-xl flex items-center gap-3"
-              style={{
-                background: "rgba(0,255,136,0.06)",
-                border: "1px solid rgba(0,255,136,0.24)",
-              }}
-            >
-              <span className="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse shrink-0" />
-              <div>
-                <div className="text-sm font-mono font-bold text-green-400 tracking-wider">
-                  AVAILABLE FOR OPPORTUNITIES
-                </div>
-                <div className="text-xs font-mono text-green-300/75 mt-0.5 tracking-wider">
-                  OPEN TO FULL-TIME &amp; CONTRACT SOFTWARE ENGINEERING ROLES
-                </div>
+            <div className="jarvis-panel rounded-xl p-4">
+              <div className="text-[11px] font-mono text-cyan-400/75 tracking-widest mb-2.5">
+                QUICK INQUIRY TEMPLATES
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {inquiryPresets.map((preset) => (
+                  <a
+                    key={preset.label}
+                    href={`mailto:${profile.email}?subject=${encodeURIComponent(preset.subject)}`}
+                    className="text-xs font-mono px-3 py-1.5 rounded-lg border border-cyan-500/25 text-cyan-200 bg-cyan-500/8 hover:bg-cyan-500/18 transition-colors"
+                  >
+                    {preset.label} →
+                  </a>
+                ))}
               </div>
             </div>
           </div>
@@ -264,7 +364,7 @@ export default function ContactTerminal() {
             }}
           >
             <div
-              className="flex items-center justify-between px-4 py-3 border-b"
+              className="flex items-center justify-between gap-2 px-4 py-3 border-b"
               style={{ borderColor: "rgba(0,212,255,0.16)" }}
             >
               <div className="flex items-center gap-2">
@@ -279,7 +379,7 @@ export default function ContactTerminal() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1.5 flex-wrap">
                 {quickCommands.map((qc) => (
                   <button
                     key={qc}
@@ -293,7 +393,10 @@ export default function ContactTerminal() {
               </div>
             </div>
 
-            <div className="p-4 font-mono text-xs space-y-1.5 flex-1 min-h-[220px] max-h-[300px] overflow-y-auto">
+            <div
+              ref={logContainerRef}
+              className="p-4 font-mono text-xs space-y-1.5 flex-1 min-h-[240px] max-h-[320px] overflow-y-auto"
+            >
               {terminalLines.map((line, i) => (
                 <div
                   key={i}
@@ -308,7 +411,6 @@ export default function ContactTerminal() {
                   {line}
                 </div>
               ))}
-              <div ref={logEndRef} />
             </div>
 
             <form
@@ -322,8 +424,9 @@ export default function ContactTerminal() {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
+                onKeyDown={handleInputKeyDown}
                 aria-label="Terminal command input"
-                placeholder="Type 'help', 'copy email', 'open github'..."
+                placeholder="Type 'help', press Tab to autocomplete, ↑↓ history..."
                 className="flex-1 bg-transparent font-mono text-xs text-cyan-100 outline-none placeholder:text-slate-500 tracking-wide"
               />
             </form>

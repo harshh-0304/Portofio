@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useScroll } from "framer-motion";
 import { Search, Terminal } from "lucide-react";
 import HUDBackground from "./HUDBackground";
 import HeroProfile from "./sections/HeroProfile";
@@ -15,6 +15,7 @@ import GitHubStats from "./sections/GitHubStats";
 import ContactTerminal from "./sections/ContactTerminal";
 import CommandPalette from "./CommandPalette";
 import MobileNav from "./MobileNav";
+import ResumeModal from "./ResumeModal";
 
 function SectionDivider() {
   return <div className="section-divider lg:hidden" aria-hidden="true" />;
@@ -42,13 +43,35 @@ const desktopNavItems = [
   { label: "CONTACT", key: "contact" },
 ];
 
+function formatIST() {
+  return new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(new Date());
+}
+
 interface Props {
   onReplayBoot?: () => void;
 }
 
 export default function MainDashboard({ onReplayBoot }: Props) {
   const [commandOpen, setCommandOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("profile");
+  const [istTime, setIstTime] = useState("");
+  const { scrollYProgress } = useScroll();
+
+  useEffect(() => {
+    const syncClock = () => setIstTime(formatIST());
+    const initTimer = setTimeout(syncClock, 0);
+    const interval = setInterval(syncClock, 30000);
+    return () => {
+      clearTimeout(initTimer);
+      clearInterval(interval);
+    };
+  }, []);
 
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
@@ -58,9 +81,7 @@ export default function MainDashboard({ onReplayBoot }: Props) {
       if (!el) return;
       const observer = new IntersectionObserver(
         ([entry]) => {
-          if (entry.isIntersecting) {
-            setActiveSection(key);
-          }
+          if (entry.isIntersecting) setActiveSection(key);
         },
         { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
       );
@@ -73,9 +94,7 @@ export default function MainDashboard({ onReplayBoot }: Props) {
 
   const scrollTo = useCallback((sectionKey: string) => {
     const id = sections[sectionKey];
-    if (id) {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-    }
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   }, []);
 
   return (
@@ -86,6 +105,16 @@ export default function MainDashboard({ onReplayBoot }: Props) {
       transition={{ duration: 0.35, ease: "easeOut" }}
     >
       <HUDBackground />
+
+      <motion.div
+        className="fixed top-0 left-0 right-0 h-[2px] z-50 origin-left pointer-events-none"
+        style={{
+          scaleX: scrollYProgress,
+          background: "linear-gradient(90deg, #00D4FF, #00FF88)",
+          boxShadow: "0 0 10px rgba(0,212,255,0.65)",
+        }}
+        aria-hidden="true"
+      />
 
       <header
         className="fixed top-0 left-0 right-0 z-30 md:hidden flex items-center justify-between px-4 py-2.5"
@@ -117,7 +146,9 @@ export default function MainDashboard({ onReplayBoot }: Props) {
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-green-500/10 border border-green-500/25">
             <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-            <span className="text-[10px] font-mono text-green-400 tracking-wider">ONLINE</span>
+            <span className="text-[10px] font-mono text-green-400 tracking-wider">
+              {istTime ? `${istTime} IST` : "ONLINE"}
+            </span>
           </div>
           <button
             type="button"
@@ -216,8 +247,8 @@ export default function MainDashboard({ onReplayBoot }: Props) {
 
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-            <span className="text-xs font-mono text-green-400/85 tracking-widest hidden lg:block">
-              ONLINE
+            <span className="text-xs font-mono text-green-400/85 tracking-widest hidden lg:block tabular-nums">
+              {istTime ? `${istTime} IST` : "ONLINE"}
             </span>
           </div>
         </div>
@@ -225,7 +256,10 @@ export default function MainDashboard({ onReplayBoot }: Props) {
 
       <main className="relative z-10 pb-24 md:pb-12">
         <div id="section-profile" className="scroll-mt-14 md:scroll-mt-16">
-          <HeroProfile onNavigate={scrollTo} />
+          <HeroProfile
+            onNavigate={scrollTo}
+            onOpenResume={() => setResumeOpen(true)}
+          />
         </div>
         <SectionDivider />
         <div id="section-overview" className="scroll-mt-16 md:scroll-mt-20">
@@ -256,7 +290,7 @@ export default function MainDashboard({ onReplayBoot }: Props) {
         </div>
         <SectionDivider />
         <div id="section-contact" className="scroll-mt-16 md:scroll-mt-20">
-          <ContactTerminal />
+          <ContactTerminal onOpenResume={() => setResumeOpen(true)} />
         </div>
       </main>
 
@@ -264,8 +298,11 @@ export default function MainDashboard({ onReplayBoot }: Props) {
         open={commandOpen}
         onOpenChange={setCommandOpen}
         onNavigate={scrollTo}
+        onOpenResume={() => setResumeOpen(true)}
         onReplayBoot={onReplayBoot}
       />
+
+      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
 
       <MobileNav activeSection={activeSection} onNavigate={scrollTo} />
     </motion.div>
