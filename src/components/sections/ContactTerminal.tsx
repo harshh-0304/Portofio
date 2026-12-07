@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
 import {
   GitBranch,
   Link2,
@@ -15,7 +14,7 @@ import {
   Check,
 } from "lucide-react";
 import { profile } from "@/lib/data";
-import DecryptedText from "@/components/bits/DecryptedText";
+import SectionHeader from "@/components/SectionHeader";
 
 const contactLinks = [
   {
@@ -220,29 +219,13 @@ export default function ContactTerminal({ onOpenResume }: Props) {
   return (
     <section className="py-12 md:py-20 px-5">
       <div className="max-w-6xl mx-auto">
-        <motion.div
-          className="mb-8 md:mb-10"
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.35 }}
-        >
-          <div className="hidden md:flex items-center gap-3 mb-2.5">
-            <div className="h-px flex-1 max-w-[60px] bg-gradient-to-r from-transparent to-cyan-400/60" />
-            <span className="text-xs font-mono text-cyan-400/75 tracking-[0.28em]">SECTION 08</span>
-            <div className="h-px flex-1 bg-cyan-500/20" />
-          </div>
-          <p className="mobile-section-label md:hidden mb-2">Contact</p>
-          <h2 className="text-2xl md:text-4xl font-bold font-mono neon-cyan">
-            <span className="md:hidden">Get in Touch</span>
-            <span className="hidden md:inline">
-              <DecryptedText text="CONTACT TERMINAL" trigger="both" />
-            </span>
-          </h2>
-          <p className="text-slate-400 font-mono text-xs md:text-sm mt-1.5 tracking-wider">
-            DIRECT CHANNELS, QUICK INQUIRY PRESETS &amp; INTERACTIVE CLI
-          </p>
-        </motion.div>
+        <SectionHeader
+          section="08"
+          mobileLabel="Contact"
+          title="CONTACT TERMINAL"
+          mobileTitle="Get in Touch"
+          subtitle="DIRECT CHANNELS, QUICK INQUIRY PRESETS & INTERACTIVE CLI"
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
           <div className="space-y-3">

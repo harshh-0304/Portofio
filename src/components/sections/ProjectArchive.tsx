@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { projects } from "@/lib/data";
 import { useModalNavigation } from "@/lib/useModalNavigation";
-import DecryptedText from "@/components/bits/DecryptedText";
+import SectionHeader from "@/components/SectionHeader";
 import SpotlightCard from "@/components/bits/SpotlightCard";
 
 const colorMap: Record<string, { accent: string; bg: string; border: string; glow: string }> = {
@@ -97,35 +97,14 @@ export default function ProjectArchive() {
   return (
     <section className="py-12 md:py-20 px-5">
       <div className="max-w-6xl mx-auto">
-        <motion.div
-          className="mb-7 md:mb-10"
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.35 }}
+        <SectionHeader
+          section="03"
+          mobileLabel="Projects"
+          title="PROJECTS"
+          mobileTitle="Shipped Work"
+          subtitle="FILTER BY DOMAIN OR CLICK ANY CARD FOR ARCHITECTURE BREAKDOWN"
+          hideMobileSubtitle
         >
-          <div className="hidden md:flex items-center gap-3 mb-2.5">
-            <div className="h-px flex-1 max-w-[60px] bg-gradient-to-r from-transparent to-cyan-400/60" />
-            <span className="text-xs font-mono text-cyan-400/75 tracking-[0.28em]">
-              SECTION 03
-            </span>
-            <div className="h-px flex-1 bg-cyan-500/20" />
-          </div>
-          <p className="mobile-section-label md:hidden mb-2">Projects</p>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <h2 className="text-2xl md:text-4xl font-bold font-mono neon-cyan">
-                <span className="md:hidden">Shipped Work</span>
-                <span className="hidden md:inline">
-                  <DecryptedText text="PROJECTS" trigger="both" />
-                </span>
-              </h2>
-              <p className="hidden md:block text-slate-400 font-mono text-xs md:text-sm mt-1.5 tracking-widest">
-                FILTER BY DOMAIN OR CLICK ANY CARD FOR ARCHITECTURE BREAKDOWN
-              </p>
-            </div>
-          </div>
-
           <div
             className="flex items-center gap-2 overflow-x-auto pb-1 mt-5"
             role="tablist"
@@ -158,7 +137,7 @@ export default function ProjectArchive() {
               );
             })}
           </div>
-        </motion.div>
+        </SectionHeader>
 
         <div className="lg:hidden space-y-3.5">
           {visibleProjects.map((project, i) => {

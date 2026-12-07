@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { GraduationCap, Calendar, Award, ChevronRight } from "lucide-react";
 import { education, concepts } from "@/lib/data";
-import DecryptedText from "@/components/bits/DecryptedText";
+import SectionHeader from "@/components/SectionHeader";
 import SpotlightCard from "@/components/bits/SpotlightCard";
 
 export default function Education() {
@@ -12,28 +12,13 @@ export default function Education() {
   return (
     <section className="py-12 md:py-20 px-5">
       <div className="max-w-6xl mx-auto">
-        <motion.div
-          className="mb-8 md:mb-10"
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.35 }}
-        >
-          <div className="hidden md:flex items-center gap-3 mb-2.5">
-            <div className="h-px flex-1 max-w-[60px] bg-gradient-to-r from-transparent to-cyan-400/60" />
-            <span className="text-xs font-mono text-cyan-400/75 tracking-[0.28em]">
-              SECTION 05
-            </span>
-            <div className="h-px flex-1 bg-cyan-500/20" />
-          </div>
-          <p className="mobile-section-label md:hidden mb-2">Education</p>
-          <h2 className="text-2xl md:text-4xl font-bold font-mono neon-cyan">
-            <DecryptedText text="EDUCATION" trigger="both" />
-          </h2>
-          <p className="hidden md:block text-slate-400 font-mono text-xs md:text-sm mt-1.5 tracking-widest">
-            ACADEMIC FOUNDATION &amp; ENGINEERING KNOWLEDGE MAP
-          </p>
-        </motion.div>
+        <SectionHeader
+          section="05"
+          mobileLabel="Education"
+          title="EDUCATION"
+          subtitle="ACADEMIC FOUNDATION & ENGINEERING KNOWLEDGE MAP"
+          hideMobileSubtitle
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <motion.div

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { metrics } from "@/lib/data";
-import DecryptedText from "@/components/bits/DecryptedText";
+import SectionHeader from "@/components/SectionHeader";
 import SpotlightCard from "@/components/bits/SpotlightCard";
 
 function AnimatedCounter({
@@ -51,27 +51,12 @@ export default function SystemOverview() {
   return (
     <section ref={ref} className="hidden md:block py-16 lg:py-20 px-5">
       <div className="max-w-6xl mx-auto">
-        <motion.div
-          className="mb-10"
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.35 }}
-        >
-          <div className="flex items-center gap-3 mb-2.5">
-            <div className="h-px flex-1 max-w-[60px] bg-gradient-to-r from-transparent to-cyan-400/60" />
-            <span className="text-xs font-mono text-cyan-400/75 tracking-[0.28em]">
-              SECTION 01
-            </span>
-            <div className="h-px flex-1 bg-cyan-500/20" />
-          </div>
-          <h2 className="text-3xl md:text-4xl font-bold font-mono neon-cyan">
-            <DecryptedText text="SYSTEM OVERVIEW" trigger="both" />
-          </h2>
-          <p className="text-slate-400 font-mono text-xs md:text-sm mt-1.5 tracking-widest">
-            CORE ENGINEERING TELEMETRY &amp; AVAILABILITY
-          </p>
-        </motion.div>
+        <SectionHeader
+          section="01"
+          title="SYSTEM OVERVIEW"
+          subtitle="CORE ENGINEERING TELEMETRY & AVAILABILITY"
+          hideMobileEyebrow
+        />
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {metrics.map((metric, i) => (

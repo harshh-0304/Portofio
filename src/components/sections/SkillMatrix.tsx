@@ -15,7 +15,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { skills } from "@/lib/data";
-import DecryptedText from "@/components/bits/DecryptedText";
+import SectionHeader from "@/components/SectionHeader";
 
 const iconMap: Record<string, LucideIcon> = {
   Server,
@@ -166,32 +166,16 @@ export default function SkillMatrix() {
   return (
     <section className="py-12 md:py-20 px-5">
       <div className="max-w-6xl mx-auto">
-        <motion.div
-          className="mb-7 md:mb-10"
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.35 }}
+        <SectionHeader
+          section="04"
+          mobileLabel="Skills"
+          title="SKILL MATRIX"
+          mobileTitle="Skills"
+          subtitle="PRODUCTION CAPABILITY TIERS — SELECT A DOMAIN TO INSPECT"
+          hideMobileSubtitle
         >
-          <div className="hidden md:flex items-center gap-3 mb-2.5">
-            <div className="h-px flex-1 max-w-[60px] bg-gradient-to-r from-transparent to-cyan-400/60" />
-            <span className="text-xs font-mono text-cyan-400/75 tracking-[0.28em]">
-              SECTION 04
-            </span>
-            <div className="h-px flex-1 bg-cyan-500/20" />
-          </div>
-          <p className="mobile-section-label md:hidden mb-2">Skills</p>
-          <h2 className="text-2xl md:text-4xl font-bold font-mono neon-cyan">
-            <span className="md:hidden">Skills</span>
-            <span className="hidden md:inline">
-              <DecryptedText text="SKILL MATRIX" trigger="both" />
-            </span>
-          </h2>
-          <p className="hidden md:block text-slate-400 font-mono text-xs md:text-sm mt-1.5 tracking-widest">
-            PRODUCTION CAPABILITY TIERS — SELECT A DOMAIN TO INSPECT
-          </p>
           <p className="md:hidden text-sm text-slate-400 mt-1">Tap a category to expand</p>
-        </motion.div>
+        </SectionHeader>
 
         <div className="lg:hidden space-y-2.5">
           {skills.map((skill, i) => (

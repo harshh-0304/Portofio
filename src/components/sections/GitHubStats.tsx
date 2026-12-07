@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { GitBranch, Star, GitFork, Eye, Code2, ExternalLink, RotateCw } from "lucide-react";
 import { profile } from "@/lib/data";
-import DecryptedText from "@/components/bits/DecryptedText";
+import SectionHeader from "@/components/SectionHeader";
 
 interface GitHubPayload {
   user: {
@@ -72,23 +72,13 @@ export default function GitHubStats() {
   return (
     <section className="py-12 md:py-20 px-5">
       <div className="max-w-6xl mx-auto">
-        <motion.div
-          className="mb-8 md:mb-10"
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.35 }}
-        >
-          <div className="hidden md:flex items-center gap-3 mb-2.5">
-            <div className="h-px flex-1 max-w-[60px] bg-gradient-to-r from-transparent to-cyan-400/60" />
-            <span className="text-xs font-mono text-cyan-400/75 tracking-[0.28em]">SECTION 07</span>
-            <div className="h-px flex-1 bg-cyan-500/20" />
-          </div>
-          <p className="mobile-section-label md:hidden mb-2">Open Source</p>
-          <div className="flex flex-wrap items-center gap-4">
-            <h2 className="text-2xl md:text-4xl font-bold font-mono neon-cyan">
-              <DecryptedText text="GITHUB" trigger="both" />
-            </h2>
+        <SectionHeader
+          section="07"
+          mobileLabel="Open Source"
+          title="GITHUB"
+          subtitle="REPOSITORY TELEMETRY — CACHED HOURLY"
+          hideMobileSubtitle
+          titleSlot={
             <a
               href={profile.github}
               target="_blank"
@@ -98,11 +88,8 @@ export default function GitHubStats() {
               <ExternalLink size={12} />
               harshh-0304
             </a>
-          </div>
-          <p className="hidden md:block text-slate-400 font-mono text-xs md:text-sm mt-1.5 tracking-widest">
-            REPOSITORY TELEMETRY — CACHED HOURLY
-          </p>
-        </motion.div>
+          }
+        />
 
         {loading && (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4" aria-label="Loading GitHub metrics">
