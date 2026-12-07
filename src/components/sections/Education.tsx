@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import { GraduationCap, Calendar, Award, ChevronRight } from "lucide-react";
 import { education, concepts } from "@/lib/data";
+import DecryptedText from "@/components/bits/DecryptedText";
+import SpotlightCard from "@/components/bits/SpotlightCard";
 
 export default function Education() {
   const edu = education[0];
@@ -25,7 +27,9 @@ export default function Education() {
             <div className="h-px flex-1 bg-cyan-500/20" />
           </div>
           <p className="mobile-section-label md:hidden mb-2">Education</p>
-          <h2 className="text-2xl md:text-4xl font-bold font-mono neon-cyan">EDUCATION</h2>
+          <h2 className="text-2xl md:text-4xl font-bold font-mono neon-cyan">
+            <DecryptedText text="EDUCATION" trigger="both" />
+          </h2>
           <p className="hidden md:block text-slate-400 font-mono text-xs md:text-sm mt-1.5 tracking-widest">
             ACADEMIC FOUNDATION &amp; ENGINEERING KNOWLEDGE MAP
           </p>
@@ -33,12 +37,12 @@ export default function Education() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <motion.div
-            className="jarvis-panel rounded-xl p-6 md:p-7 relative overflow-hidden"
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.3 }}
           >
+            <SpotlightCard className="jarvis-panel rounded-xl p-6 md:p-7 h-full">
             <div
               className="absolute top-0 left-0 right-0 h-0.5"
               style={{ background: "linear-gradient(90deg, #00D4FF, rgba(0,212,255,0.12))" }}
@@ -82,15 +86,16 @@ export default function Education() {
             </div>
 
             <div className="absolute bottom-4 right-4 w-5 h-5 corner-br opacity-75" />
+            </SpotlightCard>
           </motion.div>
 
           <motion.div
-            className="jarvis-panel rounded-xl p-6 md:p-7"
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.3, delay: 0.08 }}
           >
+            <SpotlightCard className="jarvis-panel rounded-xl p-6 md:p-7 h-full">
             <div className="text-xs font-mono text-cyan-400/70 tracking-widest mb-1.5">
               CORE CONCEPTS
             </div>
@@ -134,6 +139,7 @@ export default function Education() {
                 ))}
               </div>
             </div>
+            </SpotlightCard>
           </motion.div>
         </div>
       </div>

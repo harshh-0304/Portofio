@@ -15,6 +15,7 @@ import {
   Check,
 } from "lucide-react";
 import { profile } from "@/lib/data";
+import DecryptedText from "@/components/bits/DecryptedText";
 
 const contactLinks = [
   {
@@ -234,7 +235,9 @@ export default function ContactTerminal({ onOpenResume }: Props) {
           <p className="mobile-section-label md:hidden mb-2">Contact</p>
           <h2 className="text-2xl md:text-4xl font-bold font-mono neon-cyan">
             <span className="md:hidden">Get in Touch</span>
-            <span className="hidden md:inline">CONTACT TERMINAL</span>
+            <span className="hidden md:inline">
+              <DecryptedText text="CONTACT TERMINAL" trigger="both" />
+            </span>
           </h2>
           <p className="text-slate-400 font-mono text-xs md:text-sm mt-1.5 tracking-wider">
             DIRECT CHANNELS, QUICK INQUIRY PRESETS &amp; INTERACTIVE CLI

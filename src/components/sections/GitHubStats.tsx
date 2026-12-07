@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { GitBranch, Star, GitFork, Eye, Code2, ExternalLink, RotateCw } from "lucide-react";
 import { profile } from "@/lib/data";
+import DecryptedText from "@/components/bits/DecryptedText";
 
 interface GitHubPayload {
   user: {
@@ -85,7 +86,9 @@ export default function GitHubStats() {
           </div>
           <p className="mobile-section-label md:hidden mb-2">Open Source</p>
           <div className="flex flex-wrap items-center gap-4">
-            <h2 className="text-2xl md:text-4xl font-bold font-mono neon-cyan">GITHUB</h2>
+            <h2 className="text-2xl md:text-4xl font-bold font-mono neon-cyan">
+              <DecryptedText text="GITHUB" trigger="both" />
+            </h2>
             <a
               href={profile.github}
               target="_blank"

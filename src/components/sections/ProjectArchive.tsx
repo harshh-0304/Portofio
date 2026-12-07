@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 import { projects } from "@/lib/data";
 import { useModalNavigation } from "@/lib/useModalNavigation";
+import DecryptedText from "@/components/bits/DecryptedText";
+import SpotlightCard from "@/components/bits/SpotlightCard";
 
 const colorMap: Record<string, { accent: string; bg: string; border: string; glow: string }> = {
   cyan: {
@@ -114,7 +116,9 @@ export default function ProjectArchive() {
             <div>
               <h2 className="text-2xl md:text-4xl font-bold font-mono neon-cyan">
                 <span className="md:hidden">Shipped Work</span>
-                <span className="hidden md:inline">PROJECTS</span>
+                <span className="hidden md:inline">
+                  <DecryptedText text="PROJECTS" trigger="both" />
+                </span>
               </h2>
               <p className="hidden md:block text-slate-400 font-mono text-xs md:text-sm mt-1.5 tracking-widest">
                 FILTER BY DOMAIN OR CLICK ANY CARD FOR ARCHITECTURE BREAKDOWN
@@ -547,25 +551,28 @@ function DesktopProjectCard({
 }) {
   return (
     <motion.div
-      role="button"
-      tabIndex={0}
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.28, delay }}
-      onClick={(e) => onSelect(e.currentTarget)}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          onSelect(e.currentTarget);
-        }
-      }}
-      className="relative rounded-xl overflow-hidden cursor-pointer group hud-card flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-      style={{
-        background: colors.bg,
-        border: `1px solid ${colors.border}`,
-      }}
     >
+      <SpotlightCard
+        role="button"
+        tabIndex={0}
+        spotlightColor={`${colors.accent}26`}
+        onClick={(e) => onSelect(e.currentTarget)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onSelect(e.currentTarget);
+          }
+        }}
+        className="rounded-xl cursor-pointer group hud-card flex flex-col justify-between h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+        style={{
+          background: colors.bg,
+          border: `1px solid ${colors.border}`,
+        }}
+      >
       <div className="absolute top-0 left-0 right-0 h-0.5" style={{ background: colors.accent }} />
 
       <div className={`${compact ? "p-5" : "p-6"} flex-1 flex flex-col`}>
@@ -657,6 +664,7 @@ function DesktopProjectCard({
           </span>
         </div>
       </div>
+      </SpotlightCard>
     </motion.div>
   );
 }

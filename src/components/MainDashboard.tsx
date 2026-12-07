@@ -16,6 +16,7 @@ import ContactTerminal from "./sections/ContactTerminal";
 import CommandPalette from "./CommandPalette";
 import MobileNav from "./MobileNav";
 import ResumeModal from "./ResumeModal";
+import ClickSpark from "./bits/ClickSpark";
 
 function SectionDivider() {
   return <div className="section-divider lg:hidden" aria-hidden="true" />;
@@ -105,6 +106,7 @@ export default function MainDashboard({ onReplayBoot }: Props) {
       transition={{ duration: 0.35, ease: "easeOut" }}
     >
       <HUDBackground />
+      <ClickSpark />
 
       <motion.div
         className="fixed top-0 left-0 right-0 h-[2px] z-50 origin-left pointer-events-none"

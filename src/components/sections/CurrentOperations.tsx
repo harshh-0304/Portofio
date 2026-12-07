@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import { BookOpen, Hammer, Target, Wifi } from "lucide-react";
 import { currentOperations } from "@/lib/data";
+import DecryptedText from "@/components/bits/DecryptedText";
+import SpotlightCard from "@/components/bits/SpotlightCard";
 
 export default function CurrentOperations() {
   const cards = [
@@ -54,7 +56,7 @@ export default function CurrentOperations() {
           </div>
           <p className="mobile-section-label md:hidden mb-2">Operations</p>
           <h2 className="text-2xl md:text-4xl font-bold font-mono neon-cyan">
-            CURRENT OPERATIONS
+            <DecryptedText text="CURRENT OPERATIONS" trigger="both" />
           </h2>
           <p className="hidden md:block text-slate-400 font-mono text-xs md:text-sm mt-1.5 tracking-widest">
             ACTIVE FOCUS AREAS &amp; ENGINEERING STREAM
@@ -72,12 +74,15 @@ export default function CurrentOperations() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.28, delay: i * 0.06 }}
-                className="relative rounded-xl overflow-hidden hud-card"
-                style={{
-                  background: card.bg,
-                  border: `1px solid ${card.border}`,
-                }}
               >
+                <SpotlightCard
+                  spotlightColor={`${card.color}26`}
+                  className="rounded-xl hud-card h-full"
+                  style={{
+                    background: card.bg,
+                    border: `1px solid ${card.border}`,
+                  }}
+                >
                 <div
                   className="absolute top-0 left-0 right-0 h-0.5"
                   style={{ background: card.color }}
@@ -139,6 +144,7 @@ export default function CurrentOperations() {
                     </span>
                   </div>
                 </div>
+                </SpotlightCard>
               </motion.div>
             );
           })}

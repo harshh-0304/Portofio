@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import { experiences } from "@/lib/data";
 import { useModalNavigation } from "@/lib/useModalNavigation";
+import DecryptedText from "@/components/bits/DecryptedText";
+import SpotlightCard from "@/components/bits/SpotlightCard";
 
 const badgeStyle: Record<string, { text: string; border: string; bg: string }> = {
   INTERNSHIP: { text: "text-cyan-300", border: "border-cyan-400/35", bg: "bg-cyan-400/10" },
@@ -60,7 +62,9 @@ export default function ExperienceDatabase() {
           <p className="mobile-section-label md:hidden mb-2">Work Experience</p>
           <h2 className="text-2xl md:text-4xl font-bold font-mono neon-cyan">
             <span className="md:hidden">Experience</span>
-            <span className="hidden md:inline">EXPERIENCE</span>
+            <span className="hidden md:inline">
+              <DecryptedText text="EXPERIENCE" trigger="both" />
+            </span>
           </h2>
           <p className="hidden md:block text-slate-400 font-mono text-xs md:text-sm mt-1.5 tracking-widest">
             WORK HISTORY — SELECT ANY ROLE FOR ARCHITECTURE &amp; IMPACT DETAILS
@@ -107,9 +111,10 @@ export default function ExperienceDatabase() {
                     </div>
                   </div>
 
-                  <div
+                  <SpotlightCard
                     role="button"
                     tabIndex={0}
+                    spotlightColor={isActive ? "rgba(0, 255, 136, 0.14)" : "rgba(0, 212, 255, 0.14)"}
                     onClick={(e) => openModal(i, e.currentTarget)}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
@@ -117,7 +122,7 @@ export default function ExperienceDatabase() {
                         openModal(i, e.currentTarget);
                       }
                     }}
-                    className="jarvis-panel hud-card rounded-xl p-4 md:p-5 cursor-pointer group relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                    className="jarvis-panel hud-card rounded-xl p-4 md:p-5 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                     style={{
                       borderLeft: isActive ? "3px solid rgba(0,255,136,0.65)" : undefined,
                     }}
@@ -204,7 +209,7 @@ export default function ExperienceDatabase() {
                         </span>
                       </div>
                     </div>
-                  </div>
+                  </SpotlightCard>
                 </motion.div>
               );
             })}

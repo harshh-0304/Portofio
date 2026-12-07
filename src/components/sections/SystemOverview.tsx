@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { metrics } from "@/lib/data";
+import DecryptedText from "@/components/bits/DecryptedText";
+import SpotlightCard from "@/components/bits/SpotlightCard";
 
 function AnimatedCounter({
   target,
@@ -64,7 +66,7 @@ export default function SystemOverview() {
             <div className="h-px flex-1 bg-cyan-500/20" />
           </div>
           <h2 className="text-3xl md:text-4xl font-bold font-mono neon-cyan">
-            SYSTEM OVERVIEW
+            <DecryptedText text="SYSTEM OVERVIEW" trigger="both" />
           </h2>
           <p className="text-slate-400 font-mono text-xs md:text-sm mt-1.5 tracking-widest">
             CORE ENGINEERING TELEMETRY &amp; AVAILABILITY
@@ -79,47 +81,48 @@ export default function SystemOverview() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.3, delay: i * 0.06 }}
-              className="jarvis-panel rounded-xl p-6 relative overflow-hidden hud-card cursor-default"
             >
-              <div
-                className="absolute -right-2 -bottom-3 text-7xl font-bold font-mono opacity-[0.06] text-cyan-300 select-none pointer-events-none tabular-nums"
-                style={{ lineHeight: 1 }}
-                aria-hidden="true"
-              >
-                {metric.value}
-                {metric.suffix}
-              </div>
+              <SpotlightCard className="jarvis-panel rounded-xl p-6 hud-card cursor-default h-full">
+                <div
+                  className="absolute -right-2 -bottom-3 text-7xl font-bold font-mono opacity-[0.06] text-cyan-300 select-none pointer-events-none tabular-nums"
+                  style={{ lineHeight: 1 }}
+                  aria-hidden="true"
+                >
+                  {metric.value}
+                  {metric.suffix}
+                </div>
 
-              <div
-                className="absolute top-0 right-0 w-5 h-5"
-                style={{
-                  borderTop: "1px solid rgba(0,212,255,0.45)",
-                  borderRight: "1px solid rgba(0,212,255,0.45)",
-                }}
-              />
-
-              <div className="text-xs font-mono text-cyan-400/60 tracking-widest mb-3">
-                SYS.{String(i + 1).padStart(2, "0")}
-              </div>
-
-              <div className="text-4xl md:text-5xl font-bold font-mono neon-cyan mb-2">
-                <AnimatedCounter
-                  target={metric.value}
-                  suffix={metric.suffix}
-                  started={isInView}
+                <div
+                  className="absolute top-0 right-0 w-5 h-5"
+                  style={{
+                    borderTop: "1px solid rgba(0,212,255,0.45)",
+                    borderRight: "1px solid rgba(0,212,255,0.45)",
+                  }}
                 />
-              </div>
 
-              <div className="text-xs font-mono text-slate-200/85 tracking-widest uppercase">
-                {metric.label}
-              </div>
+                <div className="text-xs font-mono text-cyan-400/60 tracking-widest mb-3">
+                  SYS.{String(i + 1).padStart(2, "0")}
+                </div>
 
-              <div
-                className="absolute bottom-0 left-0 right-0 h-0.5"
-                style={{
-                  background: "linear-gradient(90deg, rgba(0,212,255,0.55), transparent)",
-                }}
-              />
+                <div className="text-4xl md:text-5xl font-bold font-mono neon-cyan mb-2">
+                  <AnimatedCounter
+                    target={metric.value}
+                    suffix={metric.suffix}
+                    started={isInView}
+                  />
+                </div>
+
+                <div className="text-xs font-mono text-slate-200/85 tracking-widest uppercase">
+                  {metric.label}
+                </div>
+
+                <div
+                  className="absolute bottom-0 left-0 right-0 h-0.5"
+                  style={{
+                    background: "linear-gradient(90deg, rgba(0,212,255,0.55), transparent)",
+                  }}
+                />
+              </SpotlightCard>
             </motion.div>
           ))}
         </div>

@@ -15,6 +15,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { skills } from "@/lib/data";
+import DecryptedText from "@/components/bits/DecryptedText";
 
 const iconMap: Record<string, LucideIcon> = {
   Server,
@@ -182,7 +183,9 @@ export default function SkillMatrix() {
           <p className="mobile-section-label md:hidden mb-2">Skills</p>
           <h2 className="text-2xl md:text-4xl font-bold font-mono neon-cyan">
             <span className="md:hidden">Skills</span>
-            <span className="hidden md:inline">SKILL MATRIX</span>
+            <span className="hidden md:inline">
+              <DecryptedText text="SKILL MATRIX" trigger="both" />
+            </span>
           </h2>
           <p className="hidden md:block text-slate-400 font-mono text-xs md:text-sm mt-1.5 tracking-widest">
             PRODUCTION CAPABILITY TIERS — SELECT A DOMAIN TO INSPECT

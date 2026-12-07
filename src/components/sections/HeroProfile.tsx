@@ -13,6 +13,10 @@ import {
   Check,
 } from "lucide-react";
 import { profile, experiences, projects, skills } from "@/lib/data";
+import DecryptedText from "@/components/bits/DecryptedText";
+import RotatingText from "@/components/bits/RotatingText";
+import SpotlightCard from "@/components/bits/SpotlightCard";
+import { Magnet, StarBorder } from "@/components/bits/MotionWrappers";
 
 interface Props {
   onNavigate?: (section: string) => void;
@@ -92,20 +96,22 @@ export default function HeroProfile({ onNavigate, onOpenResume }: Props) {
 
   const ctaItems = (
     <>
-      <a
-        href={profile.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex items-center justify-center gap-2 px-4 lg:px-5 py-2.5 lg:py-2.5 rounded-xl lg:rounded-lg font-mono text-sm font-medium tracking-wider transition-all hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(0,212,255,0.25)]"
-        style={{
-          background: "rgba(0,212,255,0.12)",
-          border: "1px solid rgba(0,212,255,0.35)",
-          color: "#00D4FF",
-        }}
-      >
-        <ChevronRight size={14} />
-        GITHUB
-      </a>
+      <Magnet>
+        <a
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-center gap-2 px-4 lg:px-5 py-2.5 lg:py-2.5 rounded-xl lg:rounded-lg font-mono text-sm font-medium tracking-wider transition-all hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(0,212,255,0.25)]"
+          style={{
+            background: "rgba(0,212,255,0.12)",
+            border: "1px solid rgba(0,212,255,0.35)",
+            color: "#00D4FF",
+          }}
+        >
+          <ChevronRight size={14} />
+          GITHUB
+        </a>
+      </Magnet>
       <a
         href={profile.linkedin}
         target="_blank"
@@ -120,23 +126,25 @@ export default function HeroProfile({ onNavigate, onOpenResume }: Props) {
         <ExternalLink size={13} />
         LINKEDIN
       </a>
-      <button
-        type="button"
-        onClick={() =>
-          onOpenResume
-            ? onOpenResume()
-            : window.open(profile.resumeUrl, "_blank", "noopener,noreferrer")
-        }
-        className="flex items-center justify-center gap-2 px-4 lg:px-5 py-2.5 rounded-xl lg:rounded-lg font-mono text-sm font-medium tracking-wider transition-all hover:scale-[1.02] hover:shadow-[0_0_16px_rgba(0,255,136,0.2)]"
-        style={{
-          background: "rgba(0,255,136,0.09)",
-          border: "1px solid rgba(0,255,136,0.3)",
-          color: "#00FF88",
-        }}
-      >
-        <FileText size={13} />
-        RESUME
-      </button>
+      <Magnet>
+        <button
+          type="button"
+          onClick={() =>
+            onOpenResume
+              ? onOpenResume()
+              : window.open(profile.resumeUrl, "_blank", "noopener,noreferrer")
+          }
+          className="w-full flex items-center justify-center gap-2 px-4 lg:px-5 py-2.5 rounded-xl lg:rounded-lg font-mono text-sm font-medium tracking-wider transition-all hover:scale-[1.02] hover:shadow-[0_0_16px_rgba(0,255,136,0.2)]"
+          style={{
+            background: "rgba(0,255,136,0.09)",
+            border: "1px solid rgba(0,255,136,0.3)",
+            color: "#00FF88",
+          }}
+        >
+          <FileText size={13} />
+          RESUME
+        </button>
+      </Magnet>
       <button
         type="button"
         onClick={() =>
@@ -226,25 +234,39 @@ export default function HeroProfile({ onNavigate, onOpenResume }: Props) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.05 }}
         >
-          <div
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full lg:rounded-sm mb-4 w-fit font-mono text-[10px] lg:text-xs tracking-widest"
-            style={{
-              background: "rgba(0,255,136,0.07)",
-              border: "1px solid rgba(0,255,136,0.25)",
-              color: "#00FF88",
-            }}
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-green-400 inline-block animate-pulse" />
-            AVAILABLE FOR ENGINEERING ROLES
-          </div>
+          <StarBorder color="#00FF88" className="rounded-full lg:rounded-sm mb-4 w-fit">
+            <div
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full lg:rounded-sm font-mono text-[10px] lg:text-xs tracking-widest"
+              style={{
+                background: "rgba(3, 18, 16, 0.96)",
+                color: "#00FF88",
+              }}
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-green-400 inline-block animate-pulse" />
+              AVAILABLE FOR ENGINEERING ROLES
+            </div>
+          </StarBorder>
 
           <h1 className="hidden lg:block text-5xl xl:text-7xl font-bold leading-[0.95] mb-3">
-            <span className="neon-cyan font-mono tracking-tight">{profile.name}</span>
+            <DecryptedText
+              text={profile.name}
+              trigger="both"
+              className="neon-cyan font-mono tracking-tight"
+            />
           </h1>
 
-          <div className="hidden lg:block text-lg xl:text-xl font-mono text-cyan-300/90 mb-1.5 tracking-wide">
-            <span className="text-cyan-400/50">{"// "}</span>
-            {profile.role}, Backend &amp; Full-Stack
+          <div className="text-base lg:text-lg xl:text-xl font-mono text-cyan-300/90 mb-1.5 tracking-wide flex flex-wrap items-center gap-x-2">
+            <span className="text-cyan-400/50">{"//"}</span>
+            <span>{profile.role} ·</span>
+            <RotatingText
+              texts={[
+                "Backend & Distributed Systems",
+                "Idempotent FinTech Ledgers",
+                "Cloudflare Edge Platforms",
+                "Production AI & Voice Pipelines",
+              ]}
+              className="text-green-300"
+            />
           </div>
 
           <div className="text-xs xl:text-sm font-mono text-cyan-300/70 mb-4 tracking-wider">
@@ -281,14 +303,14 @@ export default function HeroProfile({ onNavigate, onOpenResume }: Props) {
             </button>
           </div>
 
-          <div className="jarvis-panel rounded-xl p-4 lg:p-5 mb-5 lg:mb-6">
+          <SpotlightCard className="jarvis-panel rounded-xl p-4 lg:p-5 mb-5 lg:mb-6">
             <div className="hidden lg:block text-[11px] font-mono text-cyan-400/70 tracking-widest mb-2">
               ABOUT ME
             </div>
             <p className="text-slate-200 leading-relaxed text-sm xl:text-[15px]">
               {profile.summary}
             </p>
-          </div>
+          </SpotlightCard>
 
           <div className="lg:hidden grid grid-cols-4 gap-2 mb-5">
             {quickStats.map((s) => (
@@ -321,9 +343,9 @@ export default function HeroProfile({ onNavigate, onOpenResume }: Props) {
             SYSTEM STATUS
           </div>
           {quickStats.map((stat) => (
-            <div
+            <SpotlightCard
               key={stat.label}
-              className="jarvis-panel rounded-xl px-4 py-3 relative overflow-hidden hud-card"
+              className="jarvis-panel rounded-xl px-4 py-3 hud-card"
             >
               <div className="text-[10px] font-mono text-cyan-400/65 tracking-widest mb-0.5">
                 {stat.label}
@@ -338,7 +360,7 @@ export default function HeroProfile({ onNavigate, onOpenResume }: Props) {
                 className="absolute bottom-0 left-0 right-0 h-px"
                 style={{ background: "linear-gradient(90deg, rgba(0,212,255,0.5), transparent)" }}
               />
-            </div>
+            </SpotlightCard>
           ))}
 
           <div className="jarvis-panel rounded-xl px-4 py-3.5">
