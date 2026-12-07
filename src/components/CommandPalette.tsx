@@ -215,6 +215,12 @@ export default function CommandPalette({
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const isTyping =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        Boolean(target?.isContentEditable);
+
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         if (open) {
@@ -224,6 +230,11 @@ export default function CommandPalette({
           setActiveIndex(0);
           onOpenChange(true);
         }
+      } else if (e.key === "/" && !open && !isTyping && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        setQuery("");
+        setActiveIndex(0);
+        onOpenChange(true);
       } else if (e.key === "Escape" && open) {
         e.preventDefault();
         closePalette();

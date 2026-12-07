@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { motion, useScroll } from "framer-motion";
-import { Search, Terminal } from "lucide-react";
+import { motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { ArrowUp, Search, Terminal } from "lucide-react";
 import HUDBackground from "./HUDBackground";
 import HeroProfile from "./sections/HeroProfile";
 import SystemOverview from "./sections/SystemOverview";
@@ -61,8 +61,13 @@ export default function MainDashboard({ onReplayBoot }: Props) {
   const [commandOpen, setCommandOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("profile");
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const [istTime, setIstTime] = useState("");
   const { scrollYProgress } = useScroll();
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    setShowBackToTop(latest > 0.14);
+  });
 
   useEffect(() => {
     const syncClock = () => setIstTime(formatIST());
@@ -305,6 +310,18 @@ export default function MainDashboard({ onReplayBoot }: Props) {
       />
 
       <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+
+      {showBackToTop && (
+        <button
+          type="button"
+          onClick={() => scrollTo("profile")}
+          aria-label="Scroll back to top"
+          className="fixed bottom-20 md:bottom-7 xl:bottom-24 right-4 md:right-6 z-30 flex items-center gap-1.5 px-3 py-2 rounded-full font-mono text-[11px] tracking-wider text-cyan-200 border border-cyan-400/35 bg-[#030A0E]/90 backdrop-blur-md hover:border-cyan-300 hover:bg-cyan-500/15 transition-all shadow-[0_0_20px_rgba(0,212,255,0.16)]"
+        >
+          <ArrowUp size={13} className="text-cyan-300" />
+          <span>TOP</span>
+        </button>
+      )}
 
       <MobileNav activeSection={activeSection} onNavigate={scrollTo} />
     </motion.div>
