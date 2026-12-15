@@ -1,20 +1,8 @@
 import { NextResponse } from "next/server";
+import { transformGitHubData } from "@/lib/github";
 
 const USERNAME = "harshh-0304";
 export const revalidate = 3600;
-
-interface RawRepo {
-  id: number;
-  name: string;
-  description: string | null;
-  html_url: string;
-  stargazers_count: number;
-  forks_count: number;
-  language: string | null;
-  updated_at: string;
-  fork: boolean;
-  archived?: boolean;
-}
 
 export async function GET() {
   const headers: HeadersInit = {
@@ -51,43 +39,12 @@ export async function GET() {
 
     const user = await userRes.json();
     const rawRepos = await reposRes.json();
-    const repos: RawRepo[] = Array.isArray(rawRepos)
-      ? rawRepos.filter((r) => !r.fork && !r.archived)
-      : [];
 
-    const langCounts: Record<string, number> = {};
-    let totalStars = 0;
-    for (const r of repos) {
-      totalStars += r.stargazers_count;
-      if (r.language) langCounts[r.language] = (langCounts[r.language] ?? 0) + 1;
-    }
-
-    const langTotal = Object.values(langCounts).reduce((a, b) => a + b, 0) || 1;
-    const languages = Object.entries(langCounts)
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 5)
-      .map(([name, count]) => ({
-        name,
-        pct: Math.round((count / langTotal) * 100),
-      }));
-
-    return NextResponse.json(
-      {
-        user: {
-          public_repos: user.public_repos ?? repos.length,
-          followers: user.followers ?? 0,
-          totalStars,
-          languageCount: Object.keys(langCounts).length,
-        },
-        languages,
-        repos: repos.slice(0, 6),
+    return NextResponse.json(transformGitHubData(user, rawRepos), {
+      headers: {
+        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
       },
-      {
-        headers: {
-          "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
-        },
-      }
-    );
+    });
   } catch {
     return NextResponse.json({ error: "Failed to load GitHub telemetry" }, { status: 502 });
   }
