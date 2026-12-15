@@ -107,7 +107,7 @@ export default function ProjectArchive() {
         >
           <div
             className="flex items-center gap-2 overflow-x-auto pb-1 mt-5"
-            role="tablist"
+            role="group"
             aria-label="Filter projects by domain"
           >
             {filterOptions.map((option) => {
@@ -120,8 +120,7 @@ export default function ProjectArchive() {
                 <button
                   key={option}
                   type="button"
-                  role="tab"
-                  aria-selected={active}
+                  aria-pressed={active}
                   onClick={() => {
                     setActiveFilter(option);
                     setSelectedIndex(null);
@@ -145,20 +144,11 @@ export default function ProjectArchive() {
             return (
               <motion.div
                 key={project.id}
-                role="button"
-                tabIndex={0}
-                onClick={(e) => openProjectModal(project.id, e.currentTarget)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    openProjectModal(project.id, e.currentTarget);
-                  }
-                }}
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.25, delay: i * 0.03 }}
-                className="relative rounded-2xl overflow-hidden cursor-pointer active:scale-[0.99] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                className="relative rounded-2xl overflow-hidden group active:scale-[0.99] transition-transform"
                 style={{
                   background: colors.bg,
                   border: `1px solid ${colors.border}`,
@@ -168,11 +158,15 @@ export default function ProjectArchive() {
                 <div className="p-4">
                   <div className="flex items-start justify-between gap-2 mb-2.5">
                     <div className="flex-1 min-w-0">
-                      <h3
-                        className="text-base font-bold font-mono leading-tight mb-0.5"
-                        style={{ color: colors.accent }}
-                      >
-                        {project.name}
+                      <h3 className="text-base font-bold font-mono leading-tight mb-0.5">
+                        <button
+                          type="button"
+                          onClick={(e) => openProjectModal(project.id, e.currentTarget)}
+                          className="text-left hover:underline after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded"
+                          style={{ color: colors.accent }}
+                        >
+                          {project.name}
+                        </button>
                       </h3>
                       <div className="text-xs text-slate-300/80 font-sans">{project.category}</div>
                     </div>
@@ -211,13 +205,12 @@ export default function ProjectArchive() {
                   </div>
 
                   <div className="flex items-center justify-between pt-2 border-t border-white/10">
-                    <div className="flex items-center gap-3">
+                    <div className="relative z-10 flex items-center gap-3">
                       {project.github ? (
                         <a
                           href={project.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
                           className="inline-flex items-center gap-1 text-xs font-mono text-cyan-300 hover:text-cyan-200"
                         >
                           <GitBranch size={12} />
@@ -234,7 +227,6 @@ export default function ProjectArchive() {
                           href={project.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
                           className="inline-flex items-center gap-1 text-xs font-mono text-green-300 hover:text-green-200"
                         >
                           <Globe size={12} />
@@ -536,17 +528,8 @@ function DesktopProjectCard({
       transition={{ duration: 0.28, delay }}
     >
       <SpotlightCard
-        role="button"
-        tabIndex={0}
         spotlightColor={`${colors.accent}26`}
-        onClick={(e) => onSelect(e.currentTarget)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            onSelect(e.currentTarget);
-          }
-        }}
-        className="rounded-xl cursor-pointer group hud-card flex flex-col justify-between h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+        className="rounded-xl group hud-card flex flex-col justify-between h-full"
         style={{
           background: colors.bg,
           border: `1px solid ${colors.border}`,
@@ -557,11 +540,15 @@ function DesktopProjectCard({
       <div className={`${compact ? "p-5" : "p-6"} flex-1 flex flex-col`}>
         <div className="flex items-start justify-between gap-3 mb-2.5">
           <div className="flex-1 min-w-0">
-            <h3
-              className="text-base font-bold font-mono leading-tight mb-0.5"
-              style={{ color: colors.accent }}
-            >
-              {project.name}
+            <h3 className="text-base font-bold font-mono leading-tight mb-0.5">
+              <button
+                type="button"
+                onClick={(e) => onSelect(e.currentTarget)}
+                className="text-left hover:underline after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded"
+                style={{ color: colors.accent }}
+              >
+                {project.name}
+              </button>
             </h3>
             <div className="text-xs font-mono text-slate-300/80">{project.category}</div>
           </div>
@@ -600,13 +587,12 @@ function DesktopProjectCard({
         </div>
 
         <div className="flex items-center justify-between pt-3 border-t border-white/10">
-          <div className="flex items-center gap-3 min-w-0">
+          <div className="relative z-10 flex items-center gap-3 min-w-0">
             {project.github ? (
               <a
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
                 className="inline-flex items-center gap-1.5 text-xs font-mono text-cyan-300 hover:text-cyan-200 transition-colors"
               >
                 <GitBranch size={12} />
@@ -623,7 +609,6 @@ function DesktopProjectCard({
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
                 className="inline-flex items-center gap-1.5 text-xs font-mono text-green-300 hover:text-green-200 transition-colors"
               >
                 <Globe size={12} />

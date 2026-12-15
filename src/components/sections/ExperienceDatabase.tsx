@@ -95,17 +95,8 @@ export default function ExperienceDatabase() {
                   </div>
 
                   <SpotlightCard
-                    role="button"
-                    tabIndex={0}
                     spotlightColor={isActive ? "rgba(0, 255, 136, 0.14)" : "rgba(0, 212, 255, 0.14)"}
-                    onClick={(e) => openModal(i, e.currentTarget)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        openModal(i, e.currentTarget);
-                      }
-                    }}
-                    className="jarvis-panel hud-card rounded-xl p-4 md:p-5 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                    className="jarvis-panel hud-card rounded-xl p-4 md:p-5 group"
                     style={{
                       borderLeft: isActive ? "3px solid rgba(0,255,136,0.65)" : undefined,
                     }}
@@ -114,7 +105,13 @@ export default function ExperienceDatabase() {
                       <div className="flex-1 min-w-0">
                         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mb-1">
                           <h3 className="text-sm md:text-base font-bold font-mono text-white group-hover:text-cyan-300 transition-colors">
-                            {exp.title}
+                            <button
+                              type="button"
+                              onClick={(e) => openModal(i, e.currentTarget)}
+                              className="text-left hover:underline after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded"
+                            >
+                              {exp.title}
+                            </button>
                           </h3>
                           <span className="text-xs font-mono text-cyan-200/75">
                             · {exp.company}
@@ -124,9 +121,8 @@ export default function ExperienceDatabase() {
                               href={exp.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              onClick={(e) => e.stopPropagation()}
                               aria-label={`Visit ${exp.company}`}
-                              className="text-cyan-400/70 hover:text-cyan-300 transition-colors"
+                              className="relative z-10 text-cyan-400/70 hover:text-cyan-300 transition-colors"
                             >
                               <ExternalLink size={11} />
                             </a>
