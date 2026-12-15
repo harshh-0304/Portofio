@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { bootLines, profile } from "@/lib/data";
@@ -13,21 +13,27 @@ export default function BootSequence({ onComplete }: Props) {
   const [visibleLines, setVisibleLines] = useState<number[]>([]);
   const [progress, setProgress] = useState(0);
   const [scanComplete, setScanComplete] = useState(false);
+  const completedRef = useRef(false);
 
-  const handleSkip = useCallback(() => {
+  const finishBoot = useCallback(() => {
+    if (completedRef.current) return;
+    completedRef.current = true;
     onComplete();
   }, [onComplete]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLButtonElement && e.key !== "Escape") {
+        return;
+      }
       if (e.key === "Escape" || e.key === " " || e.key === "Enter") {
         e.preventDefault();
-        handleSkip();
+        finishBoot();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [handleSkip]);
+  }, [finishBoot]);
 
   useEffect(() => {
     const timers: ReturnType<typeof setTimeout>[] = [];
@@ -50,12 +56,12 @@ export default function BootSequence({ onComplete }: Props) {
     const lastDelay = bootLines[bootLines.length - 1].delay;
     timers.push(
       setTimeout(() => {
-        onComplete();
+        finishBoot();
       }, lastDelay + 420)
     );
 
     return () => timers.forEach(clearTimeout);
-  }, [onComplete]);
+  }, [finishBoot]);
 
   return (
     <motion.div
@@ -139,7 +145,7 @@ export default function BootSequence({ onComplete }: Props) {
 
         <button
           type="button"
-          onClick={handleSkip}
+          onClick={finishBoot}
           className="mt-7 px-4 py-2 rounded-lg text-xs font-mono text-cyan-300/75 hover:text-cyan-300 hover:bg-cyan-500/10 transition-colors tracking-widest border border-cyan-500/20"
         >
           SKIP BOOT
@@ -223,7 +229,7 @@ export default function BootSequence({ onComplete }: Props) {
                 </div>
                 <button
                   type="button"
-                  onClick={handleSkip}
+                  onClick={finishBoot}
                   className="text-[11px] font-mono text-cyan-300/75 hover:text-cyan-200 px-2.5 py-1 rounded border border-cyan-500/25 hover:bg-cyan-500/10 transition-colors tracking-wider"
                 >
                   SKIP [ESC]
