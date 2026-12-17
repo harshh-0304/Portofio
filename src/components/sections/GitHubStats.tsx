@@ -49,23 +49,24 @@ export default function GitHubStats() {
   }, []);
 
   useEffect(() => {
-    let active = true;
-    fetch("/api/github")
+    const controller = new AbortController();
+    fetch("/api/github", { signal: controller.signal })
       .then((res) => {
         if (!res.ok) throw new Error("Failed");
         return res.json() as Promise<GitHubPayload>;
       })
       .then((json) => {
-        if (active) setData(json);
+        setData(json);
       })
-      .catch(() => {
-        if (active) setError(true);
+      .catch((err) => {
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        setError(true);
       })
       .finally(() => {
-        if (active) setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       });
     return () => {
-      active = false;
+      controller.abort();
     };
   }, [reloadTick]);
 
@@ -85,7 +86,7 @@ export default function GitHubStats() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-xs font-mono text-cyan-300/80 hover:text-cyan-200 transition-colors tracking-widest"
             >
-              <ExternalLink size={12} />
+              <ExternalLink size={12} aria-hidden="true" />
               harshh-0304
             </a>
           }
@@ -110,7 +111,7 @@ export default function GitHubStats() {
                 onClick={loadStats}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono text-xs text-cyan-200 border border-cyan-400/35 hover:bg-cyan-500/15 transition-colors"
               >
-                <RotateCw size={12} />
+                <RotateCw size={12} aria-hidden="true" />
                 RETRY
               </button>
               <a
@@ -256,7 +257,7 @@ export default function GitHubStats() {
                   className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-xs font-mono tracking-widest text-cyan-300/85 hover:text-cyan-200 hover:bg-cyan-500/8 transition-colors"
                   style={{ border: "1px solid rgba(0,212,255,0.2)" }}
                 >
-                  <ExternalLink size={12} />
+                  <ExternalLink size={12} aria-hidden="true" />
                   VIEW ALL REPOSITORIES ON GITHUB
                 </a>
               </div>
