@@ -97,6 +97,7 @@ export default function ContactTerminal({ onOpenResume }: Props) {
   const [historyIndex, setHistoryIndex] = useState(-1);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const logContainerRef = useRef<HTMLDivElement>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const el = logContainerRef.current;
@@ -105,11 +106,31 @@ export default function ContactTerminal({ onOpenResume }: Props) {
     }
   }, [terminalLines]);
 
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
   const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(profile.email);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(profile.email);
+      } else {
+        const textarea = document.createElement("textarea");
+        textarea.value = profile.email;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        const copied = document.execCommand("copy");
+        document.body.removeChild(textarea);
+        if (!copied) return false;
+      }
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
       setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2000);
+      copyTimerRef.current = setTimeout(() => setCopiedEmail(false), 2000);
       return true;
     } catch {
       return false;
