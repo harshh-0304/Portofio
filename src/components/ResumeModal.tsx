@@ -47,7 +47,7 @@ export default function ResumeModal({ open, onClose }: Props) {
               style={{ borderColor: "rgba(0, 212, 255, 0.16)" }}
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <FileText size={16} className="text-green-400 shrink-0" />
+                <FileText size={16} className="text-green-400 shrink-0" aria-hidden="true" />
                 <h3
                   id="resume-modal-title"
                   className="text-xs md:text-sm font-mono font-bold text-cyan-200 tracking-wider truncate"
@@ -63,7 +63,7 @@ export default function ResumeModal({ open, onClose }: Props) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono text-xs text-cyan-300 border border-cyan-500/25 hover:bg-cyan-500/12 transition-colors"
                 >
-                  <ExternalLink size={12} />
+                  <ExternalLink size={12} aria-hidden="true" />
                   <span className="hidden sm:inline">OPEN TAB</span>
                 </a>
                 <a
@@ -71,7 +71,7 @@ export default function ResumeModal({ open, onClose }: Props) {
                   download="Harsh_Jadav_Resume.pdf"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono text-xs text-green-300 border border-green-400/35 bg-green-500/10 hover:bg-green-500/20 transition-colors"
                 >
-                  <Download size={12} />
+                  <Download size={12} aria-hidden="true" />
                   <span>DOWNLOAD</span>
                 </a>
                 <button
@@ -81,7 +81,7 @@ export default function ResumeModal({ open, onClose }: Props) {
                   aria-label="Close resume viewer"
                   className="p-1.5 rounded-lg border border-cyan-500/25 text-cyan-300/85 hover:text-cyan-200 hover:bg-cyan-500/10 transition-colors"
                 >
-                  <X size={16} />
+                  <X size={16} aria-hidden="true" />
                 </button>
               </div>
             </div>

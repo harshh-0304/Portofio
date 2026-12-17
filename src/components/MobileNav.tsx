@@ -57,6 +57,7 @@ export default function MobileNav({ activeSection, onNavigate }: Props) {
               )}
               <Icon
                 size={19}
+                aria-hidden="true"
                 style={{
                   color: isActive ? "#00D4FF" : "rgba(226,240,247,0.45)",
                   filter: isActive ? "drop-shadow(0 0 8px rgba(0,212,255,0.55))" : "none",
