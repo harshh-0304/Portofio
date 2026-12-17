@@ -40,9 +40,22 @@ export async function GET() {
     const user = await userRes.json();
     const rawRepos = await reposRes.json();
 
+    if (
+      !user ||
+      typeof user !== "object" ||
+      Array.isArray(user) ||
+      !Array.isArray(rawRepos)
+    ) {
+      return NextResponse.json(
+        { error: "Unexpected GitHub API payload" },
+        { status: 502 }
+      );
+    }
+
     return NextResponse.json(transformGitHubData(user, rawRepos), {
       headers: {
         "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+        "X-Content-Type-Options": "nosniff",
       },
     });
   } catch {
