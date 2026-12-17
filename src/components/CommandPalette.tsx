@@ -230,7 +230,15 @@ export default function CommandPalette({
           setActiveIndex(0);
           onOpenChange(true);
         }
-      } else if (e.key === "/" && !open && !isTyping && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      } else if (
+        e.key === "/" &&
+        !open &&
+        !isTyping &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        !document.querySelector('[role="dialog"][aria-modal="true"]')
+      ) {
         e.preventDefault();
         setQuery("");
         setActiveIndex(0);
