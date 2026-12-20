@@ -116,6 +116,18 @@ const jsonLd = {
   ],
 };
 
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "HARSH.OS — Harsh Jadav",
+  url: "https://harsh-jadav.vercel.app",
+  author: {
+    "@type": "Person",
+    name: "Harsh Jadav",
+    url: "https://www.harshjadav.com",
+  },
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -131,6 +143,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
       <body className="min-h-screen antialiased overflow-x-hidden">
