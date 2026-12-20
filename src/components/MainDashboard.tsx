@@ -80,22 +80,31 @@ export default function MainDashboard({ onReplayBoot }: Props) {
   }, []);
 
   useEffect(() => {
-    const observers: IntersectionObserver[] = [];
+    const idToKey = new Map<string, string>();
+    const elements: HTMLElement[] = [];
 
     Object.entries(sections).forEach(([key, domId]) => {
       const el = document.getElementById(domId);
       if (!el) return;
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) setActiveSection(key);
-        },
-        { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
-      );
-      observer.observe(el);
-      observers.push(observer);
+      idToKey.set(domId, key);
+      elements.push(el);
     });
 
-    return () => observers.forEach((obs) => obs.disconnect());
+    if (!elements.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const key = idToKey.get(entry.target.id);
+          if (key) setActiveSection(key);
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
   }, []);
 
   const scrollTo = useCallback((sectionKey: string) => {
@@ -163,7 +172,7 @@ export default function MainDashboard({ onReplayBoot }: Props) {
             aria-label="Open command palette"
             className="p-2 rounded-lg text-cyan-300/80 hover:text-cyan-200 hover:bg-cyan-500/10 border border-cyan-500/20 transition-colors"
           >
-            <Search size={15} />
+            <Search size={15} aria-hidden="true" />
           </button>
         </div>
       </header>
