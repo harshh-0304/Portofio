@@ -24,16 +24,18 @@ interface Props {
 }
 
 function AvatarOrbit({ sizeClass }: { sizeClass: string }) {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <div className={`relative shrink-0 ${sizeClass}`}>
       <motion.div
         className="absolute inset-[-12%] rounded-full border border-cyan-500/20"
-        animate={{ rotate: 360 }}
+        animate={prefersReducedMotion ? undefined : { rotate: 360 }}
         transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
       />
       <motion.div
         className="absolute inset-[-6%] rounded-full border border-dashed border-cyan-400/35"
-        animate={{ rotate: -360 }}
+        animate={prefersReducedMotion ? undefined : { rotate: -360 }}
         transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
       />
       <div
@@ -44,14 +46,16 @@ function AvatarOrbit({ sizeClass }: { sizeClass: string }) {
         }}
       >
         <Image src={profile.avatar} alt="Harsh Jadav" fill className="object-cover" priority />
-        <motion.div
-          className="hidden lg:block absolute left-0 right-0 h-px pointer-events-none"
-          style={{
-            background: "linear-gradient(90deg, transparent, rgba(0,212,255,0.55), transparent)",
-          }}
-          animate={{ top: ["0%", "100%", "0%"] }}
-          transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-        />
+        {!prefersReducedMotion && (
+          <motion.div
+            className="hidden lg:block absolute left-0 right-0 h-px pointer-events-none"
+            style={{
+              background: "linear-gradient(90deg, transparent, rgba(0,212,255,0.55), transparent)",
+            }}
+            animate={{ top: ["0%", "100%", "0%"] }}
+            transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+          />
+        )}
       </div>
       <div
         className="absolute bottom-0.5 right-0.5 w-3.5 h-3.5 rounded-full bg-green-400 border-2 border-[#030A0E]"
