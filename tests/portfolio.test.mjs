@@ -78,3 +78,8 @@ test("transformGitHubData filters forks/archived, caps 6 repos, and projects 7 f
   assert.equal(emptyPayload.repos.length, 0);
   assert.equal(emptyPayload.languages.length, 0);
 });
+
+test("profile status reflects remote and freelance availability", () => {
+  assert.match(profile.status, /remote/i);
+  assert.match(profile.status, /freelance/i);
+});
