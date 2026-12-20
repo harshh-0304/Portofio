@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import {
   MapPin,
@@ -63,14 +63,35 @@ function AvatarOrbit({ sizeClass }: { sizeClass: string }) {
 
 export default function HeroProfile({ onNavigate, onOpenResume }: Props) {
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const activeRoles = experiences.filter((e) => e.status === "ACTIVE").length;
   const totalTech = skills.reduce((acc, s) => acc + s.items.length, 0);
 
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(profile.email);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(profile.email);
+      } else {
+        const textarea = document.createElement("textarea");
+        textarea.value = profile.email;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        const copied = document.execCommand("copy");
+        document.body.removeChild(textarea);
+        if (!copied) throw new Error("Copy failed");
+      }
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
       setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2000);
+      copyTimerRef.current = setTimeout(() => setCopiedEmail(false), 2000);
     } catch {
       window.location.href = `mailto:${profile.email}`;
     }
