@@ -3,7 +3,7 @@ export const profile = {
   role: "Software Engineer",
   tagline: "TypeScript · Python · NestJS · FastAPI · Next.js 16 · PostgreSQL · Cloudflare Workers · Docker",
   specialization: "Backend & Distributed Systems · Security & Payments · Edge Platforms & AI Pipelines",
-  status: "Available for Software Engineering Roles · Based in India",
+  status: "Available for remote jobs & freelance clients · Based in India",
   location: "Ahmedabad, India",
   phone: "+91 84019 60169",
   website: "https://www.harshjadav.com",
