@@ -82,7 +82,7 @@ export default function CurrentOperations() {
                         border: `1px solid ${card.color}35`,
                       }}
                     >
-                      <Icon size={18} style={{ color: card.color }} />
+                      <Icon size={18} style={{ color: card.color }} aria-hidden="true" />
                     </div>
                     <div className="flex items-center gap-1.5">
                       <span

@@ -40,7 +40,7 @@ export default function Education() {
                 border: "1px solid rgba(0,212,255,0.28)",
               }}
             >
-              <GraduationCap size={20} className="text-cyan-300" />
+              <GraduationCap size={20} className="text-cyan-300" aria-hidden="true" />
             </div>
 
             <div className="text-xs font-mono text-cyan-400/70 tracking-widest mb-1.5">
@@ -52,11 +52,11 @@ export default function Education() {
 
             <div className="flex flex-wrap gap-4 mb-5">
               <div className="flex items-center gap-2 text-xs font-mono text-slate-300">
-                <Calendar size={12} className="text-cyan-400" />
+                <Calendar size={12} className="text-cyan-400" aria-hidden="true" />
                 {edu.period}
               </div>
               <div className="flex items-center gap-2 text-xs font-mono">
-                <Award size={12} className="text-amber-400" />
+                <Award size={12} className="text-amber-400" aria-hidden="true" />
                 <span className="text-amber-300 font-bold">CGPA: {edu.cgpa}</span>
               </div>
             </div>
@@ -64,7 +64,7 @@ export default function Education() {
             <div className="space-y-2">
               {edu.highlights.map((h, i) => (
                 <div key={i} className="flex items-start gap-2 text-sm text-slate-300">
-                  <ChevronRight size={14} className="text-cyan-400 mt-0.5 shrink-0" />
+                  <ChevronRight size={14} className="text-cyan-400 mt-0.5 shrink-0" aria-hidden="true" />
                   <span>{h}</span>
                 </div>
               ))}
